@@ -643,23 +643,48 @@ func check_moon() -> void:
 	await ticks(85)
 	check(game.island_id==1 and game.player.position.distance_to(game.Moon.PAD)<4 and game.creatures[55].visible,"Return rocket lands at the Emberflame launchpad with the lunar friend")
 
+func open_scanner_at(axis: Vector3) -> void:
+	game.moon.up = axis.normalized()
+	await ticks(2)
+	await tap_key(KEY_TAB)
+	await tap_key(KEY_SHIFT)
+	await tap_key(KEY_SPACE)
+	check(game.guidebook.scanner_open,"Scanner opens from the moon map")
+
 func check_lunar_fossils() -> void:
 	for i in [2,0,1]:
 		var fossils = game.moon.fossils
-		game.moon.up = fossils.SITES[i].normalized()
-		await ticks(2)
-		check(game.hud.wonder_action.begins_with("Graaf op"),"Lunar fossil offers an excavation")
+		var site: Vector3 = fossils.SITES[i].normalized()
+		var side := site.cross(Vector3.UP).normalized()
+		await open_scanner_at(site.rotated(side,0.36))
 		await tap_key(KEY_SPACE)
-		check(not fossils.fragments[i].visible and fossils.NAMES[i] in game.checkpoint.read().outings.maanfossielen,"Excavated fragment is removed and saved")
-		check(fossils.nearby(game.player.position)==-1,"Excavation cannot award the same fragment twice")
-		check(fossils.skeleton.visible==(i==1),"Cave exhibit unlocks only after all three pieces")
+		await tap_key(KEY_SPACE)
+		check(fossils.target==i and fossils.readings.size()==1,"Scanner locks a signal and rejects repeated readings in place")
+		await tap_key(KEY_TAB)
 		if i==2:
 			game.queue_free()
 			await process_frame
 			await process_frame
 			start_island()
 			await ticks(3)
-			check(game.moon.fossils.found.size()==1 and not game.moon.fossils.fragments[i].visible,"Partial fossil hunt survives restart")
+			fossils = game.moon.fossils
+			check(fossils.target==i and fossils.readings.size()==1,"Unfinished triangulation survives restart")
+		await open_scanner_at(site.rotated(Vector3.UP,-0.65))
+		await tap_key(KEY_SPACE)
+		await tap_key(KEY_CTRL)
+		check(fossils.readings.size()==2 and fossils.found.size()<3 and game.guidebook.notice.begins_with("Hier ligt niets"),"Wrong dig keeps both readings")
+		await tap_key(KEY_TAB)
+		if i==2:
+			await open_scanner_at(site.rotated(side,-0.52))
+			await tap_key(KEY_SPACE)
+			check(fossils.readings.size()==3,"Optional third reading")
+			await capture("fossielscanner")
+			await tap_key(KEY_TAB)
+		await open_scanner_at(site)
+		await tap_key(KEY_CTRL)
+		check(not game.guidebook.visible and fossils.NAMES[i] in game.checkpoint.read().outings.maanfossielen,"Digging at the intersection saves the fossil")
+		check(fossils.nearby(game.player.position)==-1 and fossils.readings.is_empty(),"Excavation clears the signal")
+		check(fossils.skeleton.visible==(i==1),"Cave exhibit unlocks only after all three pieces")
 
 func check_prism_cave() -> void:
 	game.moon.up = game.Moon.Cave.ENTRANCE.normalized()

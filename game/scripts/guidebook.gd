@@ -2,6 +2,7 @@ extends Control
 
 signal toggle_requested(creature: Node3D)
 signal practice_requested(creature: Node3D)
+signal scanner_action(dig: bool)
 signal travel_requested
 signal close_requested
 const Arena = preload("res://scripts/colosseum.gd")
@@ -19,7 +20,9 @@ var arena_medal := false
 var eruption_seen := false
 var discoveries: Array = []
 var bridge_lit := 0
-var lunar_bones: Array = []
+var fossils: Moon.Fossils
+var scanner_open := false
+var on_surface := false
 var island_id := 0
 var treasures: Array = []
 var species: Array
@@ -45,6 +48,7 @@ func open(using_pad: bool, single: bool) -> void:
 	pad = using_pad
 	solo = single
 	map_open = false
+	scanner_open = false
 	notice = ""
 	show()
 	queue_redraw()
@@ -54,12 +58,15 @@ func on_page() -> Array:
 
 func navigate() -> void:
 	if Input.is_action_just_pressed("hop"):
+		scanner_open = false
 		map_open = not map_open
 		queue_redraw()
 		return
 	if map_open:
-		if island_id!=2 and Input.is_action_just_pressed("offer"):
-			travel_requested.emit()
+		if Input.is_action_just_pressed("offer"):
+			map_action()
+		elif scanner_open and fossils.readings.size()>=2 and Input.is_action_just_pressed("run"):
+			scanner_action.emit(true)
 		return
 	if Input.is_action_just_pressed("run"):
 		practice()
@@ -73,6 +80,17 @@ func navigate() -> void:
 		queue_redraw()
 	if Input.is_action_just_pressed("offer") or Input.is_key_pressed(KEY_ENTER) and Input.is_action_just_pressed("ui_accept"):
 		choose()
+
+func map_action() -> void:
+	if island_id!=2:
+		travel_requested.emit()
+	elif on_surface and fossils.found.size()<3:
+		if scanner_open:
+			scanner_action.emit(false)
+		else:
+			scanner_open = true
+			notice = ""
+			queue_redraw()
 
 func pressed(action: String, ui_action: String) -> bool:
 	return Input.is_action_just_pressed(action) or Input.is_action_just_pressed(ui_action)
@@ -113,12 +131,15 @@ func _gui_input(event: InputEvent) -> void:
 			close_requested.emit()
 			return
 		if map_button().has_point(event.position):
+			scanner_open = false
 			map_open = not map_open
 			queue_redraw()
 			return
 		if map_open:
-			if island_id!=2 and travel_box().has_point(event.position):
-				travel_requested.emit()
+			if travel_box().has_point(event.position):
+				map_action()
+			elif scanner_open and fossils.readings.size()>=2 and dig_box().has_point(event.position):
+				scanner_action.emit(true)
 			return
 		if practice_rect().has_point(event.position):
 			practice()
@@ -344,6 +365,9 @@ func draw_moon_map() -> void:
 		var y: float = 282-lat*156.0/90
 		draw_line(o+Vector2(46,y),o+Vector2(453,y),Color("#5d607a"),1)
 	words("Noordpool · Raket",Vector2(38,121),15,CREAM,true)
+	if scanner_open:
+		draw_scanner()
+		return
 	words("Maangebieden",Vector2(504,140),26,TEAL,true)
 	var surface_groups := species.filter(func(kind): return kind.habitat!=Moon.Cave.HABITAT)
 	for i in surface_groups.size():
@@ -357,12 +381,65 @@ func draw_moon_map() -> void:
 	draw_circle(o+Vector2(519,397),8,GOLD,true,-1,true)
 	words("Prismagrot · Mastermind",Vector2(539,403),19,TEAL,true)
 	for i in Moon.Fossils.SITES.size():
-		var at := moon_point(Moon.Fossils.SITES[i].normalized())
-		draw_circle(at,7,TEAL,true,-1,true)
-		draw_circle(at,4,GOLD if Moon.Fossils.NAMES[i] in lunar_bones else CREAM,true,-1,true)
-	words("Fossielen   %d / 3" % lunar_bones.size(),Vector2(510,440),19,TEAL,true)
-	words("Skelet in de Prismagrot" if lunar_bones.size()==3 else "Zoek bij de witte stippen.",Vector2(510,464),16,MUTED)
+		if Moon.Fossils.NAMES[i] in fossils.found:
+			draw_circle(moon_point(Moon.Fossils.SITES[i].normalized()),5,GOLD,true,-1,true)
+	words("Lichtbrug · %d/3 kristallen" % bridge_lit,Vector2(510,425),16,MUTED)
+	words("Fossielen   %d / 3" % fossils.found.size(),Vector2(510,453),18,TEAL,true)
+	if on_surface and fossils.found.size()<3:
+		panel(travel_box(),TEAL,12)
+		words(("Actie" if pad else "Spatie")+" · Fossielscanner",Vector2(528,496),18,CREAM,true)
+	else:
+		words("Skelet in de Prismagrot" if fossils.found.size()==3 else "Meet op het maanoppervlak.",Vector2(510,490),16,MUTED)
 	var me := moon_point((explorer-Moon.CENTER).normalized())
 	draw_circle(me,7,CREAM,true,-1,true)
 	draw_circle(me,4,Color("#bc5146"),true,-1,true)
 	words("Rood = jij     De raket staat bij de noordpool",Vector2(31,501),17,TEAL)
+
+func dig_box() -> Rect2:
+	return Rect2(origin()+Vector2(509,407),Vector2(317,44))
+
+func draw_scanner() -> void:
+	var colors := [Color("#6bdad1"),Color("#ffca72"),Color("#deaafa")]
+	var count := fossils.readings.size()
+	for i in Moon.HOMES.size():
+		var mark := moon_point(Moon.HOMES[i].normalized())
+		draw_circle(mark,3,Color("#8086a2"),true,-1,true)
+		draw_string(font,mark+Vector2(5,3),Moon.REGIONS[i],HORIZONTAL_ALIGNMENT_LEFT,-1,11,Color("#b8b9ce"))
+	words("Fossielscanner",Vector2(508,146),29,TEAL,true)
+	var title: String = "Zoek een signaal" if fossils.target<0 else Moon.Fossils.NAMES[fossils.target]
+	words(title,Vector2(510,182),22,TEAL,true)
+	for i in count:
+		var axis: Vector3 = fossils.readings[i]
+		var angle := axis.angle_to(Moon.Fossils.SITES[fossils.target].normalized())
+		# A geodesic circle on the globe becomes a curve on the flat map.
+		var u := axis.cross(Vector3.UP if absf(axis.y)<0.9 else Vector3.RIGHT).normalized()
+		var v := axis.cross(u)
+		var prev := Vector2.ZERO
+		for j in 145:
+			var t := TAU*j/144
+			var n := axis*cos(angle)+(u*cos(t)+v*sin(t))*sin(angle)
+			var at := moon_point(n)
+			if j>0 and absf(at.x-prev.x)<203:
+				draw_line(prev,at,colors[i],2.5,true)
+			prev = at
+		var pos := moon_point(axis)
+		draw_circle(pos,8,colors[i],true,-1,true)
+		draw_string(bold,pos+Vector2(-3,4),str(i+1),HORIZONTAL_ALIGNMENT_LEFT,-1,11,TEAL)
+		draw_circle(origin()+Vector2(519,208+i*29),7,colors[i],true,-1,true)
+		words("Meting %d   ·   %d m" % [i+1,roundi(angle*Moon.RADIUS)],Vector2(538,214+i*29),18,TEAL)
+	var hint := ["Meet hier en loop naar een andere plek.","Neem je tweede meting verderop.","Graaf waar de ringen elkaar kruisen.","Zoek waar alle drie de ringen samenkomen."]
+	words(hint[count],Vector2(510,319),17,TEAL,true,317)
+	if count==2:
+		words("Twijfel? Loop opzij en meet opnieuw.",Vector2(510,344),16,MUTED)
+	elif count==3:
+		words("Een nieuwe meting vervangt de oudste.",Vector2(510,344),16,MUTED)
+	var me := moon_point((explorer-Moon.CENTER).normalized())
+	draw_circle(me,6,CREAM,true,-1,true)
+	draw_circle(me,4,Color("#bc5146"),true,-1,true)
+	words("Rood = jij   ·   Sluit de kaart om te lopen",Vector2(31,498),17,TEAL)
+	if count>=2:
+		panel(dig_box(),TEAL,12)
+		words(("Schouderknop" if pad else "Ctrl")+" · Graaf hier",Vector2(528,436),18,CREAM,true)
+	panel(travel_box(),TEAL,12)
+	words(("Actie" if pad else "Spatie")+" · Meet hier",Vector2(528,496),18,CREAM,true)
+	words(notice,Vector2(510,381),16,TEAL,true,317)

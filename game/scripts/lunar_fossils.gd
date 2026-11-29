@@ -4,23 +4,22 @@ const NAMES := ["Schedel","Ribben","Staart"]
 const SITES := [Vector3(-0.38,0.88,0.28),Vector3(0.91,-0.32,0.26),Vector3(-0.46,-0.57,-0.68)]
 const BONE := "ffe6bd"
 var found: Array[String] = []
-var fragments: Array[Node3D] = []
+var dig_sites: Array[Vector3] = []
 var skeleton: Node3D
+var target := -1
+var readings: Array[Vector3] = []
+var min_spacing: float # Angular distance for an eight-metre baseline.
+
 
 func build(moon: Node3D) -> void:
 	# The exhibit uses the same bones, assembled nose to tail on a basalt plinth.
+	min_spacing = 8.0/moon.RADIUS
 	var exhibit := S.group(moon.cave,Vector3(0,0,-4))
 	S.box(exhibit,Vector3(0,0.15,0),Vector3(6.9,0.5,2.1),"69617b")
 	skeleton = S.group(exhibit,Vector3(0,1.1,0))
 	for i in SITES.size():
 		var axis: Vector3 = SITES[i].normalized()
-		var site := S.group(moon,axis*moon.radius(axis))
-		site.basis = moon.frame(axis,Vector3.FORWARD)
-		S.ball(site,Vector3.DOWN*0.12,Vector3(1.4,0.42,1.2),"8d7983",10)
-		var piece := S.group(site,Vector3.UP*0.68)
-		piece.scale *= 0.78
-		make_bones(piece,i)
-		fragments.append(piece)
+		dig_sites.append(moon.surface(axis))
 		var assembly := S.group(skeleton,Vector3([-1.86,0,1.85][i],0,0))
 		make_bones(assembly,i)
 	skeleton.hide()
@@ -49,15 +48,55 @@ func make_bones(root: Node3D, part: int) -> void:
 				S.ball(root,Vector3(-0.47+j*0.19,t*t*0.52,t*t*0.32),Vector3(0.16,v,v),BONE,8)
 
 func nearby(position: Vector3) -> int:
-	for i in fragments.size():
-		if NAMES[i] not in found and position.distance_to(fragments[i].global_position)<2.8:
-			return i
+	if target>=0 and readings.size()>=2 and position.distance_to(dig_sites[target])<2.8:
+		return target
 	return -1
+
+func scan(axis: Vector3) -> String:
+	if found.size()==SITES.size():
+		return "Alle fossielen zijn opgegraven."
+	for station in readings:
+		if station.angle_to(axis)<min_spacing:
+			return "Loop minstens acht meter van je eerdere meetpunten."
+	if target<0:
+		for i in SITES.size():
+			if NAMES[i] not in found and (target<0 or axis.dot(SITES[i].normalized())>axis.dot(SITES[target].normalized())):
+				target = i
+	if readings.size()==3:
+		readings.pop_front()
+	readings.append(axis.normalized())
+	return ""
+
+func scan_snapshot() -> Dictionary:
+	var points := []
+	for v in readings:
+		points.append([v.x,v.y,v.z])
+	return {"target":target,"points":points}
+
+func restore_scan(data: Variant) -> void:
+	if not data is Dictionary or not data.get("points") is Array or not data.get("target") is float and not data.get("target") is int:
+		return
+	var index := int(data.target)
+	if index<0 or index>=SITES.size() or NAMES[index] in found or data.points.size()>3:
+		return
+	var restored: Array[Vector3] = []
+	for point in data.points:
+		if not point is Array or point.size()!=3 or not point.all(func(n): return n is float or n is int):
+			return
+		var axis := Vector3(point[0],point[1],point[2])
+		if not axis.is_finite() or not is_equal_approx(axis.length(),1.0):
+			return
+		restored.append(axis.normalized())
+	if not restored.is_empty():
+		target = index
+		readings = restored
 
 func collect(i: int) -> void:
 	if NAMES[i] not in found:
 		found.append(NAMES[i])
-	fragments[i].hide()
+	if target==i:
+		target = -1
+		readings.clear()
 	skeleton.visible = found.size()==NAMES.size()
 
 func restore(saved: Array) -> void:

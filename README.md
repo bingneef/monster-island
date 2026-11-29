@@ -20,6 +20,8 @@ Op Emberflame staat het Colosseum ten oosten van het raketplatform. Neem één t
 
 Vaar vanaf Vareneiland naar Emberflame Island. Zoek de raket op de kaart van Emberflame. Druk bij het lanceerplatform op Spatie om op te stijgen. Op de maan kun je helemaal rondlopen en met Shift springen, ook aan de onderkant. Dezelfde raket brengt je terug.
 
+Open op de maankaart de fossielscanner. Meet met Spatie, sluit de kaart met Tab en loop minstens acht meter voor je tweede meting. Elke ring toont waar het fossiel kan liggen. Loop naar een kruispunt en graaf daar met Ctrl. Een derde meting helpt je kiezen. Na drie vondsten staat het skelet in de Prismagrot.
+
 In de Prismagrot kun je bij elke spiegel op Spatie drukken om de lichtstraal te richten. Elk verlicht kristal vormt een deel van de Lichtbrug. Aan de overkant wacht Maansteen, de glinsterende Cerebrarix, met een Mastermind-uitdaging. Je spiegelstanden worden na elke draai bewaard.
 
 | Maangebied | Bewoner | Vragen |
@@ -32,7 +34,6 @@ In de Prismagrot kun je bij elke spiegel op Spatie drukken om de lichtstraal te 
 
 De gouden stip op de maankaart wijst naar de Prismagrot. Kun jij de geheime kleurcode binnen acht beurten kraken? De vier grotbewoners gebruiken achtereenvolgens vijf, zes, zeven en acht kleuren. Een kleur kan meer dan één keer voorkomen. Met links en rechts kies je een plek, met omhoog en omlaag verander je de kleur. Druk op Spatie om je gok te controleren. Je kunt ook de plekken en kleuren aanklikken.
 
-Op de maankaart staan drie witte stippen voor opgraafplekken. Graaf daar de schedel, ribben en staart op. Met alle drie verschijnt het skelet in de Prismagrot. Elke vondst wordt bewaard.
 
 Op Vareneiland wonen ook Appelavine (aftrekken), Nidareon (Disneyfilms) en Tijgersport (spelling). Op Emberflame ontmoet je Magnetrekor (vermenigvuldigen), Sonnekrater (getallenreeksen) en Psychogator (beroemde Nederlanders). Op de maan wachten Aeriovitre (klassieke componisten) en IJspeer (delen).
 

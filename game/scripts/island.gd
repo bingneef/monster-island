@@ -138,7 +138,8 @@ func _ready() -> void:
 	guidebook.setup(fern_pages,creatures)
 	guidebook.travel_requested.connect(travel_from_map)
 	guidebook.discoveries = ember.discovered
-	guidebook.lunar_bones = moon.fossils.found
+	guidebook.fossils = moon.fossils
+	guidebook.scanner_action.connect(use_scanner)
 	guidebook.toggle_requested.connect(toggle_follow)
 	guidebook.close_requested.connect(toggle_book)
 	guidebook.practice_requested.connect(practice_with)
@@ -659,24 +660,43 @@ func step_moon(dt: float, stick: Vector2, chord_jump: bool) -> void:
 	var at_cave := moon.up.distance_to(Moon.Cave.ENTRANCE.normalized())*Moon.RADIUS<4.2
 	if at_cave:
 		hud.wonder_action = "Betreed de Prismagrot"
-	var fossil := moon.fossils.nearby(player.position)
-	if fossil>=0:
-		hud.wonder_action = "Graaf op: "+Moon.Fossils.NAMES[fossil].to_lower()
-	if at_ship or at_cave or fossil>=0:
+	var can_scan := moon.fossils.found.size()<3 and not hud.target and not at_ship and not at_cave
+	if can_scan:
+		hud.wonder_action = "Open de fossielscanner"
+	if at_ship or at_cave:
 		hud.target = null
 	if not chord_jump and Input.is_action_just_pressed("offer"):
 		if at_cave:
 			set_cave(true)
-		elif fossil>=0:
-			moon.fossils.collect(fossil)
-			var message := "%s gevonden · %d/3 fossielen" % [Moon.Fossils.NAMES[fossil],moon.fossils.found.size()]
-			if moon.fossils.skeleton.visible:
-				message = "Alle fossielen gevonden! Bekijk het skelet in de Prismagrot."
-			hud.cottage_message(message if save_progress() else "Fossiel gevonden. Opslaan lukt niet.")
+		elif can_scan:
+			toggle_book()
+			guidebook.map_open = true
+			guidebook.scanner_open = true
 		elif at_ship:
 			launch_rocket()
 		elif hud.target:
 			meet_target()
+
+func use_scanner(dig: bool) -> void:
+	if island_id!=2 or moon.cave.visible:
+		return
+	var fossils := moon.fossils
+	if dig:
+		var site := fossils.nearby(player.position)
+		if site<0:
+			guidebook.notice = "Hier ligt niets. Probeer een ander kruispunt."
+		else:
+			fossils.collect(site)
+			var message := "%s opgegraven · %d/3 fossielen" % [Moon.Fossils.NAMES[site],fossils.found.size()]
+			if fossils.skeleton.visible:
+				message = "Skelet compleet! Bekijk het in de Prismagrot."
+			toggle_book()
+			hud.cottage_message(message if save_progress() else message+" Opslaan lukt niet.")
+	else:
+		guidebook.notice = fossils.scan(moon.up)
+		if guidebook.notice.is_empty() and not save_progress():
+			guidebook.notice = "Meting gelukt. Opslaan lukt niet."
+	guidebook.queue_redraw()
 
 func cave_follow_spot(c: Node3D) -> Vector3:
 	var offset := Vector3(c.follow_slot.x,0,-c.follow_slot.y).rotated(Vector3.UP,player.rotation.y)
@@ -991,6 +1011,7 @@ func toggle_book() -> void:
 		previous_mouse_mode = Input.mouse_mode
 		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 		hud.hide()
+		guidebook.on_surface = island_id==2 and not moon.cave.visible
 		guidebook.bridge_lit = moon.cave.bridge.lit
 		guidebook.eruption_seen = ember.eruption_seen
 		guidebook.explorer = Moon.surface(Moon.Cave.ENTRANCE.normalized()) if moon.cave.visible else player.position
@@ -1051,6 +1072,7 @@ func save_progress() -> bool:
 	trips["island"] = island_id
 	trips["echokristallen"] = echo_game.completed
 	trips["kristalmelodie"] = echo_game.finale
+	trips["fossielmetingen"] = moon.fossils.scan_snapshot()
 	trips["maanfossielen"] = moon.fossils.found
 	trips["lichtbrug"] = moon.cave.bridge.flipped
 	trips["prismagrot"] = moon.cave.visible
@@ -1095,6 +1117,7 @@ func restore_cottage() -> void:
 			echo_game.finale = song
 		if data.outings.get("maanfossielen") is Array:
 			moon.fossils.restore(data.outings.maanfossielen)
+		moon.fossils.restore_scan(data.outings.get("fossielmetingen"))
 		ember.eruption_seen = data.outings.get("eruption_seen")==true
 		if data.outings.get("ember_sites") is Array:
 			for i in Ember.SITE_NAMES.size():
