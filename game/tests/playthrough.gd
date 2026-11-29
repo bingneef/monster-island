@@ -69,6 +69,14 @@ func start_island() -> void:
 func play() -> void:
 	test_question_bank()
 	start_island()
+	for world in 3:
+		var local: Array = game.creatures.filter(func(c): return game.home_world(c)==world)
+		var groups := {}
+		for c in local:
+			groups[c.species.habitat] = groups.get(c.species.habitat,0)+1
+			if c.species.model==preload("res://creatures/models/atlas_resident.gd"):
+				check(c.species.portrait!=null and (world==2 or game.land.accessible(c.home)),"Reachable new resident "+c.nickname)
+		check(groups.size()==8 and groups.values().all(func(n): return n==4),"Eight families with four residents on world %d" % world)
 	game.pads.install(TEST_PAD,false)
 	await ticks(60)
 	var first: Node3D = game.creatures[0]
@@ -77,7 +85,7 @@ func play() -> void:
 	await ticks(35)
 	check(first.position.distance_to(start)>0.05,"Flamelingo wanders")
 	check(absf(height-first.model.position.y)>0.015,"Flamelingo floats")
-	check(game.hud.target==first and game.hud.counter_text()=="0/20","Feeding prompt is available")
+	check(game.hud.target==first and game.hud.counter_text()=="0/32","Feeding prompt is available")
 	await capture("fernfall-cay")
 	start = game.player.position
 	for frame in 12:
@@ -100,7 +108,7 @@ func play() -> void:
 	check(not first.friend and not game.quiz.visible,"Leaving a quiz never unlocks friendship")
 	await tap_key(KEY_SPACE)
 	await solve_quiz(first)
-	check(first.friend and game.hud.counter_text()=="1/20","Space befriends Flamelingo and updates the counter")
+	check(first.friend and game.hud.counter_text()=="1/32","Space befriends Flamelingo and updates the counter")
 	await ticks(23)
 	await capture("first-friend")
 	start = first.position
@@ -156,7 +164,7 @@ func play() -> void:
 		await ticks(2)
 		await solve_quiz(creature,offer_button)
 		check(creature.friend and game.hud.pad,"Controller befriends "+name_text)
-		check(game.hud.counter_text()=="%d/20" % (i+1),"HUD reads "+game.hud.counter_text())
+		check(game.hud.counter_text()=="%d/32" % (i+1),"HUD reads "+game.hud.counter_text())
 		button(offer_button,true)
 		await ticks(2)
 		button(offer_button,false)
@@ -171,7 +179,7 @@ func play() -> void:
 	await ticks(160)
 	for creature in party():
 		check(creature.friend and creature.position.distance_to(game.player.position)<5.8,creature.name+" follows the explorer")
-	check(game.hud.counter_text()=="5/20" and party().size()==5,"One resident of every species follows")
+	check(game.hud.counter_text()=="5/32" and party().size()==5,"One resident of every species follows")
 	await check_following_leg(1,"walking east")
 	await check_following_leg(-1,"doubling back west")
 	await capture("five-friends")
@@ -384,8 +392,8 @@ func check_solo_menu(first: Node3D) -> void:
 	check(not game.guidebook.visible and game.player.position.distance_to(start)<0.01,"Closing the guide resumes at the same spot")
 
 func collect_remaining() -> void:
-	for kind in game.SPECIES:
-		var group: Array = game.creatures.filter(func(c): return c.species==kind)
+	for kind in game.fern_pages:
+		var group: Array = game.creatures.filter(func(c): return c.species.habitat==kind.habitat)
 		check(group.size()==4 and group.filter(func(c): return c.shiny).size()==1,"Four residents and one shiny in "+kind.habitat)
 		for c in group:
 			if c.friend:
@@ -398,8 +406,8 @@ func collect_remaining() -> void:
 			check(c.friend and not c.following,"New friend rests when five are following")
 			if c.shiny and kind==game.SPECIES[4]:
 				await capture("shiny-etherflutter")
-	check(game.finds.pennants.all(func(flag): return flag.visible),"Five species pennants earned for the cottage")
-	check(game.hud.counter_text()=="20/20" and party().size()==5,"All 20 residents befriended")
+	check(game.finds.pennants.all(func(flag): return flag.visible),"Eight species pennants earned for the cottage")
+	check(game.hud.counter_text()=="32/32" and party().size()==5,"All 32 residents befriended")
 	await tap_key(KEY_TAB)
 	await tap_key(KEY_W)
 	await tap_key(KEY_SPACE)
@@ -410,14 +418,14 @@ func collect_remaining() -> void:
 	await tap_key(KEY_SPACE)
 	check(game.creatures[15].following and not game.creatures[0].following,"Shiny replaces an individual companion")
 	await capture("field-guide")
-	for page in 5:
+	for page in game.fern_pages.size():
 		for r in 4:
 			var resident: Node3D = game.guidebook.on_page()[game.guidebook.row]
 			if resident.following:
 				await tap_key(KEY_SPACE)
 			await tap_key(KEY_S)
 		await tap_key(KEY_D)
-	check(party().is_empty() and game.hud.counter_text()=="20/20","All companions can rest without losing friendship")
+	check(party().is_empty() and game.hud.counter_text()=="32/32","All companions can rest without losing friendship")
 	await tap_key(KEY_TAB)
 
 func check_cottage() -> void:
@@ -438,7 +446,7 @@ func check_cottage() -> void:
 	await process_frame
 	start_island()
 	await ticks(2)
-	check(game.hud.at_cottage and game.hud.counter_text()=="20/20","New session starts at the cottage with all 20 friends")
+	check(game.hud.at_cottage and game.hud.counter_text()=="32/32","New session starts at the cottage with all 32 friends")
 	check(party().size()==2 and party().all(func(c): return c.nickname in expected),"Saved shiny and companion follow again")
 	check(game.creatures[0].friend and not game.creatures[0].following,"Resting friend stays in its habitat")
 	check(game.finds.found.size()==5,"All treasures survive a restart")
@@ -457,7 +465,7 @@ func check_cottage() -> void:
 			while game.quiz.selected!=card.choices.find(card.answer):
 				await tap_key(KEY_S)
 			await tap_key(KEY_SPACE)
-	check(game.hud.counter_text()=="20/20" and party().size()==2 and game.guidebook.visible,"Practice preserves the team and friendships")
+	check(game.hud.counter_text()=="32/32" and party().size()==2 and game.guidebook.visible,"Practice preserves the team and friendships")
 	await tap_key(KEY_TAB)
 	var old := FileAccess.open(checkpoint_path,FileAccess.WRITE)
 	old.store_string(JSON.stringify({"version":1,"friends":["Dew","Ruby"],"party":["Ruby"]}))
@@ -467,7 +475,7 @@ func check_cottage() -> void:
 	await process_frame
 	start_island()
 	await ticks(2)
-	check(game.hud.counter_text()=="2/20" and party().size()==1 and party()[0].nickname=="Ruby","Original cottage saves keep the same friends")
+	check(game.hud.counter_text()=="2/32" and party().size()==1 and party()[0].nickname=="Ruby","Original cottage saves keep the same friends")
 	check(game.teamwork.notes.count(true)==0 and game.teamwork.delivered==0,"Older saves can start both team adventures")
 	check(not game.outings.rainbow.visible and game.outings.collected.count(true)==0,"Older saves can discover both outings")
 	check(game.finds.found.is_empty() and game.wonders.stamps.is_empty() and game.sky_book.album.is_empty() and not game.beach.home,"New discoveries start available with an old save")
@@ -480,7 +488,7 @@ func check_emberflame() -> void:
 	check(not game.land.accessible(ports[0].lerp(ports[1],0.5)),"The sea separates the two islands")
 	await walk_to(ports[0])
 	await tap_key(KEY_SPACE)
-	check(game.island_id==1 and game.hud.counter_text()=="0/20","Boarded for Emberflame")
+	check(game.island_id==1 and game.hud.counter_text()=="0/32","Boarded for Emberflame")
 	check(party().all(func(c): return c.position.distance_to(game.player.position)<7),"Companions arrive on the same ferry")
 	for i in range(20,40):
 		var c: Node3D = game.creatures[i]
@@ -508,23 +516,191 @@ func check_emberflame() -> void:
 		check(game.Ember.SITE_NAMES[i] in game.ember.discovered,"Interacted with "+game.Ember.SITE_NAMES[i])
 		if i==1:
 			check(game.player.position.y>2,"Climbed the crystal terrace")
+			await check_echo_game()
 	game.queue_free()
 	await process_frame
 	await process_frame
 	start_island()
 	await ticks(3)
+	check(game.echo_game.completed.size()==4 and game.echo_game.finale.size()==8,"Crystal finale survives restart")
 	check(game.ember.discovered.size()==4,"Four new discoveries survive restart")
 	check(game.ember.eruption_seen,"Volcano discovery survives restart")
-	check(game.island_id==1 and game.hud.counter_text()=="1/20" and game.creatures[20].following,"Emberflame friendships and landing survive restart")
+	check(game.island_id==1 and game.hud.counter_text()=="1/32" and game.creatures[20].following,"Emberflame friendships and landing survive restart")
 	game.pads.install(TEST_PAD,false)
 	await walk_to(ports[1])
 	await tap_key(KEY_SPACE)
-	check(game.island_id==0 and game.hud.counter_text()=="2/20" and game.creatures[20].visible,"Return ferry brings the new friend home")
+	check(game.island_id==0 and game.hud.counter_text()=="2/32" and game.creatures[20].visible,"Return ferry brings the new friend home")
 	await tap_key(KEY_TAB)
-	check(game.guidebook.species==game.SPECIES,"Guide only contains Vareneiland habitats")
+	check(game.guidebook.species==game.fern_pages,"Guide only contains Vareneiland habitats")
 	await tap_key(KEY_SHIFT)
 	await tap_key(KEY_SPACE)
 	check(game.island_id==1 and not game.guidebook.visible and game.creatures[20].following,"Map travel switches island with companions")
+
+	await check_moon()
+	await check_new_encounters()
+
+func check_new_encounters() -> void:
+	for world in 3:
+		if world==2:
+			game.land_on_moon()
+		else:
+			game.disembark(world)
+		for c in game.creatures:
+			if c.species.model!=preload("res://creatures/models/atlas_resident.gd"):
+				continue
+			if game.home_world(c)!=world:
+				continue
+			if world==2:
+				game.moon.up=(c.home-game.Moon.CENTER).normalized()
+				game.moon.north=Vector3.FORWARD.slide(game.moon.up).normalized()
+				game.moon.facing=game.moon.north
+			else:
+				game.player.position=c.home+Vector3.BACK*0.6
+			await ticks(3)
+			check(game.hud.target==c,"Approach "+c.nickname)
+			if game.hud.target!=c:
+				continue
+			await tap_key(KEY_SPACE)
+			check(game.quiz.visible and game.quiz.resident==c,"Encounter "+c.nickname)
+			if game.quiz.visible:
+				await tap_key(KEY_TAB)
+
+func check_echo_game() -> void:
+	var echo = game.echo_game
+	check(echo.visible,"Crystal discovery opens the echo game")
+	for rank in range(1,5):
+		check(echo.level==rank,"Menu selects next Voltarium")
+		await tap_key(KEY_SPACE)
+		for length in range(1,rank+5):
+			var tune: Array = echo.melody.duplicate()
+			check(tune.size()==length,"Echo level %d grows to %d notes" % [rank,length])
+			while echo.phase==echo.Phase.LISTEN:
+				await ticks(1)
+			if length==1:
+				await tap_key([KEY_A,KEY_W,KEY_S,KEY_D][(tune[0]+1)%4])
+				check(echo.phase==echo.Phase.LISTEN and echo.melody==tune,"Missed note replays the same phrase")
+				while echo.phase==echo.Phase.LISTEN:
+					await ticks(1)
+			for note in tune:
+				await tap_key([KEY_A,KEY_W,KEY_S,KEY_D][note])
+			check(echo.melody.slice(0,length)==tune,"Earlier notes stay in the same order")
+		check(echo.phase==echo.Phase.COMPLETE and float(rank) in game.checkpoint.read().outings.echokristallen,"Echo level completion is saved")
+		await tap_key(KEY_SPACE)
+	await tap_key(KEY_TAB)
+	check(not echo.visible and game.hud.visible,"Closing echo resumes exploration")
+
+func check_moon() -> void:
+	game.disembark(1)
+	await walk_to(game.Moon.PAD+Vector3.BACK*2.5)
+	await tap_key(KEY_SPACE)
+	await ticks(85)
+	check(game.island_id==2 and game.guidebook.species==game.moon.pages,"Rocket reaches the lunar world and guide")
+	if game.island_id!=2:
+		return
+	check(game.hud.total==32 and game.creatures[20].position.distance_to(game.player.position)<8,"Lunar census and travelling companions")
+	var start: Vector3 = game.moon.up
+	key(KEY_D,true)
+	key(KEY_CTRL,true)
+	var far_side := false
+	var upright := true
+	for step in 2000:
+		await ticks(1)
+		far_side = far_side or start.dot(game.moon.up)<-0.98
+		upright = upright and game.player.basis.y.dot(game.moon.up)>0.999 and game.cam.basis.is_finite()
+		if far_side and start.dot(game.moon.up)>0.997:
+			break
+	key(KEY_D,false)
+	key(KEY_CTRL,false)
+	check(far_side and start.dot(game.moon.up)>0.997 and upright,"Circumnavigated the Moon upright without a camera seam")
+	var c: Node3D = game.creatures[55]
+	var n: Vector3 = (c.home-game.Moon.CENTER).normalized()
+	game.moon.up = n
+	game.moon.north = Vector3.FORWARD.slide(n).normalized()
+	game.moon.facing = game.moon.north
+	await ticks(3)
+	await tap_key(KEY_SHIFT)
+	check(game.moon.altitude>0,"Jump lifts away from the centre on the far side")
+	await ticks(155)
+	check(game.moon.altitude==0 and absf(game.player.position.distance_to(game.Moon.CENTER)-game.Moon.radius(n))<0.002,"Gravity returns the player to the far-side surface")
+	await tap_key(KEY_SPACE)
+	await solve_quiz(c)
+	check(c.shiny and c.friend and c.encounter_name()=="EmberVortex ★","Level-four lunar shiny quiz and friendship")
+	await tap_key(KEY_TAB)
+	await tap_key(KEY_SHIFT)
+	check(game.guidebook.map_open and game.guidebook.island_id==2,"Moon map opens on the far side")
+	await tap_key(KEY_TAB)
+	game.queue_free()
+	await process_frame
+	await process_frame
+	start_island()
+	await ticks(4)
+	check(game.island_id==2 and game.creatures[55].friend,"Lunar friendships and world survive restart")
+	await check_lunar_fossils()
+	await check_prism_cave()
+	game.moon.up = Vector3(0,1,0.12).normalized()
+	await ticks(2)
+	await tap_key(KEY_SPACE)
+	await ticks(85)
+	check(game.island_id==1 and game.player.position.distance_to(game.Moon.PAD)<4 and game.creatures[55].visible,"Return rocket lands at the Emberflame launchpad with the lunar friend")
+
+func check_lunar_fossils() -> void:
+	for i in [2,0,1]:
+		var fossils = game.moon.fossils
+		game.moon.up = fossils.SITES[i].normalized()
+		await ticks(2)
+		check(game.hud.wonder_action.begins_with("Graaf op"),"Lunar fossil offers an excavation")
+		await tap_key(KEY_SPACE)
+		check(not fossils.fragments[i].visible and fossils.NAMES[i] in game.checkpoint.read().outings.maanfossielen,"Excavated fragment is removed and saved")
+		check(fossils.nearby(game.player.position)==-1,"Excavation cannot award the same fragment twice")
+		check(fossils.skeleton.visible==(i==1),"Cave exhibit unlocks only after all three pieces")
+		if i==2:
+			game.queue_free()
+			await process_frame
+			await process_frame
+			start_island()
+			await ticks(3)
+			check(game.moon.fossils.found.size()==1 and not game.moon.fossils.fragments[i].visible,"Partial fossil hunt survives restart")
+
+func check_prism_cave() -> void:
+	game.moon.up = game.Moon.Cave.ENTRANCE.normalized()
+	await ticks(2)
+	await tap_key(KEY_SPACE)
+	check(game.moon.cave.visible,"Enter the marked lunar cavern")
+	for level in range(1,5):
+		var c: Node3D = game.creatures[59+level]
+		game.player.position = c.home+Vector3.BACK
+		await ticks(2)
+		await tap_key(KEY_SPACE)
+		var board = game.mastermind
+		check(board.visible and not game.quiz.visible and board.options==level+4,"Cave challenge palette at level %d" % level)
+		if not board.visible:
+			return
+		check(board.score([1,1,2,3],[1,2,1,1])==Vector2i(1,2),"Each matching peg is counted once")
+		board.secret.assign([1,1,1,1])
+		if level==1:
+			for i in 8:
+				await tap_key(KEY_SPACE)
+			check(board.lost and board.history.size()==8 and not c.friend,"Eight misses reveal the code without granting friendship")
+			await tap_key(KEY_SPACE)
+			check(not board.lost and board.history.is_empty(),"Restart clears all eight rows")
+			board.secret.assign([1,1,1,1])
+		if level==4:
+			for i in 7:
+				await tap_key(KEY_SPACE)
+		for i in 4:
+			await tap_key(KEY_W)
+			await tap_key(KEY_D)
+		await tap_key(KEY_SPACE)
+		check(c.friend and not board.visible and c.save_id in game.checkpoint.read().friends,"Winning saves the cave friend at level %d" % level)
+	game.queue_free()
+	await process_frame
+	await process_frame
+	start_island()
+	await ticks(3)
+	check(game.moon.fossils.skeleton.is_visible_in_tree(),"Completed lunar skeleton on display after reload")
+	check(game.moon.cave.visible and game.creatures[63].friend and game.creatures[63].shiny,"Cave and shiny friend survive reload")
+	await tap_key(KEY_SPACE)
+	check(not game.moon.cave.visible and game.island_id==2,"Cavern exit returns to the moon surface")
 
 func solve_quiz(c: Node3D, offer := -1) -> void:
 	check(game.quiz.visible and not c.friend,"Meeting starts a quiz for "+c.nickname)
@@ -626,8 +802,8 @@ func test_question_bank() -> void:
 							"−": valid = valid and answer==x-y and answer>=0
 							"×": valid = valid and answer==x*y
 							"÷": valid = valid and y>0 and answer*y==x
-				if kind in ["Flamelingo","CycloVolt"]:
-					valid = valid and topics.size()==2
+				if book.bank[kind].has("bewerking"):
+					valid = valid and topics.keys()==[book.bank[kind].bewerking]
 			check(valid,"Reviewed choices and answers for "+kind+" level "+str(level))
 
 func check_beach() -> void:

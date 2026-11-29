@@ -1,30 +1,31 @@
 {
   "Flamelingo": {
-	"thema": "Plus en min",
-	"namen": [
-	  "Pip",
-	  "Flicker",
-	  "Sunny",
+    "thema": "Optellen",
+    "namen": [
+      "Pip",
+      "Flicker",
+      "Sunny",
       "Ruby"
-	],
-	"grenzen": [
-	  [
-		5,
-		4
-	  ],
-	  [
-		12,
-		9
-	  ],
-	  [
-		35,
-		25
-	  ],
-	  [
-		85,
-		48
-	  ]
-	]
+    ],
+    "grenzen": [
+      [
+        5,
+        4
+      ],
+      [
+        12,
+        9
+      ],
+      [
+        35,
+        25
+      ],
+      [
+        85,
+        48
+      ]
+    ],
+    "bewerking": "+"
   },
   "AquaPouch": {
 	"thema": "Dieren",
@@ -377,31 +378,107 @@
 	]
   },
   "CycloVolt": {
-	"thema": "Keer en deel",
-	"namen": [
-	  "Zip",
-	  "Buzz",
-	  "Sparky",
+    "thema": "Muziekinstrumenten",
+    "namen": [
+      "Zip",
+      "Buzz",
+      "Sparky",
       "Storm"
-	],
-	"grenzen": [
-	  [
-		3,
-		4
-	  ],
-	  [
-		5,
-		6
-	  ],
-	  [
-		9,
-		9
-	  ],
-	  [
-		12,
-		12
-	  ]
-	]
+    ],
+    "vragen": [
+      [
+        [
+          "Welk instrument heeft zwarte en witte toetsen?",
+          "Piano",
+          "Trommel",
+          "Harp"
+        ],
+        [
+          "Waarop sla je met drumstokken?",
+          "Drumstel",
+          "Gitaar",
+          "Fluit"
+        ],
+        [
+          "In welk instrument blaas je?",
+          "Trompet",
+          "Viool",
+          "Piano"
+        ]
+      ],
+      [
+        [
+          "Welk instrument heeft meestal zes snaren?",
+          "Gitaar",
+          "Triangel",
+          "Blokfluit"
+        ],
+        [
+          "Waarmee strijk je over een viool?",
+          "Strijkstok",
+          "Drumstok",
+          "Plectrum"
+        ],
+        [
+          "Welk instrument heeft een metalen driehoek?",
+          "Triangel",
+          "Tuba",
+          "Harp"
+        ]
+      ],
+      [
+        [
+          "Welk instrument draag je vaak tegen je kin?",
+          "Viool",
+          "Cello",
+          "Contrabas"
+        ],
+        [
+          "Waarop speel je met twee bekkens en een pedaal?",
+          "Hihat",
+          "Harp",
+          "Hoorn"
+        ],
+        [
+          "Welk instrument heeft een balg?",
+          "Accordeon",
+          "Trompet",
+          "Dwarsfluit"
+        ]
+      ],
+      [
+        [
+          "Welk instrument heeft een dubbelriet?",
+          "Hobo",
+          "Trombone",
+          "Hoorn"
+        ],
+        [
+          "Bij welk instrument verschuif je een lange buis?",
+          "Trombone",
+          "Klarinet",
+          "Fagot"
+        ],
+        [
+          "Welke snaar klinkt bij gelijke spanning het laagst?",
+          "De langste, verder gelijke snaar",
+          "De kortste, verder gelijke snaar",
+          "Elke snaar klinkt even hoog"
+        ],
+        [
+          "Welk instrument heeft houten klankstaven?",
+          "Xylofoon",
+          "Klokkenspel",
+          "Triangel"
+        ],
+        [
+          "Welk strijkinstrument is groter dan een cello?",
+          "Contrabas",
+          "Altviool",
+          "Viool"
+        ]
+      ]
+    ]
   },
   "SpiralButterfly": {
 	"thema": "Vlaggen",
@@ -528,630 +605,1885 @@
 	]
   },
   "Emberwood Forest": {
-    "thema": "Eten",
-    "namen": [
-      "Sylvendra I",
-      "Sylvendra II",
-      "Sylvendra III",
+	"thema": "Eten",
+	"namen": [
+	  "Sylvendra I",
+	  "Sylvendra II",
+	  "Sylvendra III",
       "Sylvendra IV"
-    ],
-    "portret": "emberflame/Sylvendra",
-    "vragen": [
-      [
-        [
-          "Welke vrucht groeit in een tros?",
-          "Druif",
-          "Appel",
+	],
+	"portret": "emberflame/Sylvendra",
+	"vragen": [
+	  [
+		[
+		  "Welke vrucht groeit in een tros?",
+		  "Druif",
+		  "Appel",
           "Peer"
-        ],
-        [
-          "Waarvan maak je friet?",
-          "Aardappel",
-          "Wortel",
+		],
+		[
+		  "Waarvan maak je friet?",
+		  "Aardappel",
+		  "Wortel",
           "Komkommer"
-        ],
-        [
-          "Waarvan wordt popcorn gemaakt?",
-          "Maïs",
-          "Haver",
+		],
+		[
+		  "Waarvan wordt popcorn gemaakt?",
+		  "Maïs",
+		  "Haver",
           "Rijst"
-        ]
-      ],
-      [
-        [
-          "Wat maal je voor meel?",
-          "Graan",
-          "Kaas",
+		]
+	  ],
+	  [
+		[
+		  "Wat maal je voor meel?",
+		  "Graan",
+		  "Kaas",
           "Sla"
-        ],
-        [
-          "Welke groente is oranje?",
-          "Wortel",
-          "Spinazie",
+		],
+		[
+		  "Welke groente is oranje?",
+		  "Wortel",
+		  "Spinazie",
           "Aubergine"
-        ],
-        [
-          "Waarvan wordt boter gekarnd?",
-          "Room",
-          "Appelsap",
+		],
+		[
+		  "Waarvan wordt boter gekarnd?",
+		  "Room",
+		  "Appelsap",
           "Bouillon"
-        ]
-      ],
-      [
-        [
-          "Wat helpt brooddeeg rijzen?",
-          "Gist",
-          "Zout",
+		]
+	  ],
+	  [
+		[
+		  "Wat helpt brooddeeg rijzen?",
+		  "Gist",
+		  "Zout",
           "Olie"
-        ],
-        [
-          "Welk deel van de plant is een asperge?",
-          "Stengel",
-          "Zaad",
+		],
+		[
+		  "Welk deel van de plant is een asperge?",
+		  "Stengel",
+		  "Zaad",
           "Bloem"
-        ],
-        [
-          "Wat is het hoofdingrediënt van hummus?",
-          "Kikkererwt",
-          "Aardappel",
+		],
+		[
+		  "Wat is het hoofdingrediënt van hummus?",
+		  "Kikkererwt",
+		  "Aardappel",
           "Rijst"
-        ]
-      ],
-      [
-        [
-          "Welke kaas komt traditioneel van schapenmelk?",
-          "Roquefort",
-          "Goudse boerenkaas",
+		]
+	  ],
+	  [
+		[
+		  "Welke kaas komt traditioneel van schapenmelk?",
+		  "Roquefort",
+		  "Goudse boerenkaas",
           "Emmentaler"
-        ],
-        [
-          "Welke specerij komt van een krokus?",
-          "Saffraan",
-          "Kaneel",
+		],
+		[
+		  "Welke specerij komt van een krokus?",
+		  "Saffraan",
+		  "Kaneel",
           "Peper"
-        ],
-        [
-          "Waarvan maak je tahin?",
-          "Sesamzaad",
-          "Pompoenpit",
+		],
+		[
+		  "Waarvan maak je tahin?",
+		  "Sesamzaad",
+		  "Pompoenpit",
           "Hazelnoot"
-        ],
-        [
-          "Welke peulvrucht zit in tempeh van oudsher?",
-          "Sojaboon",
-          "Linze",
+		],
+		[
+		  "Welke peulvrucht zit in tempeh van oudsher?",
+		  "Sojaboon",
+		  "Linze",
           "Spliterwt"
-        ],
-        [
-          "Welk deel van de kaneelboom gebruik je als specerij?",
-          "Bast",
-          "Wortel",
+		],
+		[
+		  "Welk deel van de kaneelboom gebruik je als specerij?",
+		  "Bast",
+		  "Wortel",
           "Vrucht"
-        ]
-      ]
-    ],
-    "soort": "Sylvendra",
-    "bewaar_ids": [
-      "Bladspriet",
-      "Vonkoor",
-      "Stammetje",
+		]
+	  ]
+	],
+	"soort": "Sylvendra",
+	"bewaar_ids": [
+	  "Bladspriet",
+	  "Vonkoor",
+	  "Stammetje",
       "Vlamhert"
-    ]
+	]
   },
   "Fire Ridge": {
-    "thema": "Vulkanen",
-    "namen": [
-      "Voltaris I",
-      "Voltaris II",
-      "Voltaris III",
+	"thema": "Vulkanen",
+	"namen": [
+	  "Voltaris I",
+	  "Voltaris II",
+	  "Voltaris III",
       "Voltaris IV"
-    ],
-    "portret": "emberflame/Voltaris",
-    "soort": "Voltaris",
-    "bewaar_ids": [
-      "Koolstekel",
-      "Keiknots",
-      "Lavastaart",
+	],
+	"portret": "emberflame/Voltaris",
+	"soort": "Voltaris",
+	"bewaar_ids": [
+	  "Koolstekel",
+	  "Keiknots",
+	  "Lavastaart",
       "Zonnefeniks"
+	],
+	"vragen": [
+	  [
+		[
+		  "Hoe heet gloeiend gesteente dat uit een vulkaan stroomt?",
+		  "Lava",
+		  "IJs",
+          "Klei"
+		],
+		[
+		  "Wat is het heetst?",
+		  "Verse lava",
+		  "Rivierzand",
+          "Sneeuw"
+		],
+		[
+		  "Wat kan een vulkaan bij een uitbarsting de lucht in blazen?",
+		  "As",
+		  "Boomwortels",
+          "IJspegels"
+		],
+		[
+		  "Wat gebeurt er als lava helemaal afkoelt?",
+		  "Ze wordt steen",
+		  "Ze wordt hout",
+          "Ze wordt zout"
+		]
+	  ],
+	  [
+		[
+		  "Hoe heet gesmolten gesteente onder de grond?",
+		  "Magma",
+		  "Lava",
+          "Grind"
+		],
+		[
+		  "Hoe heet de komvormige opening boven op een vulkaan?",
+		  "Krater",
+		  "Duin",
+          "Gletsjer"
+		],
+		[
+		  "Wat kan ontstaan als een vulkaan boven zee uitgroeit?",
+		  "Een eiland",
+		  "Een ijsberg",
+          "Een zandstorm"
+		],
+		[
+		  "Waarom blijft een laag oude lava hard?",
+		  "De lava is gestold",
+		  "De lava is gaan koken",
+          "De lava is gaan zweven"
+		]
+	  ],
+	  [
+		[
+		  "Welk vulkanisch gesteente zit vaak vol gaatjes?",
+		  "Puimsteen",
+		  "Marmer",
+          "Graniet"
+		],
+		[
+		  "Wat duwt magma soms omhoog wanneer de druk afneemt?",
+		  "Uitzettende gasbellen",
+		  "Groeiende boomwortels",
+          "Vallende regendruppels"
+		],
+		[
+		  "Hoe heet het kanaal waardoor magma naar de krater stijgt?",
+		  "Kraterpijp",
+		  "Rivierbedding",
+          "Gletsjerspleet"
+		],
+		[
+		  "Welke lava stroomt het makkelijkst uit over vlak terrein?",
+		  "Dunvloeibare lava",
+		  "Stroperige lava",
+          "Gestolde lava"
+		]
+	  ],
+	  [
+		[
+		  "Wat is obsidiaan?",
+		  "Vulkanisch glas",
+		  "Versteend hout",
+          "Gelaagde klei"
+		],
+		[
+		  "Welke vorm heeft een schildvulkaan?",
+		  "Breed met flauwe hellingen",
+		  "Smal met rechte wanden",
+          "Een diepe smalle geul"
+		],
+		[
+		  "Hoe heet een grote kom die ontstaat als een vulkaan inzakt?",
+		  "Caldera",
+		  "Delta",
+          "Moraine"
+		],
+		[
+		  "Wat meet een seismometer bij een vulkaan?",
+		  "Trillingen van de grond",
+		  "De kleur van de lava",
+          "De dikte van de wolken"
+		],
+		[
+		  "Wat is een pyroclastische stroom?",
+		  "Heet gas met as en puin",
+		  "Smeltwater met ijs",
+          "Wind met woestijnzand"
+		],
+		[
+		  "Wat gebeurt er vaak met gas in stroperig magma?",
+		  "Het ontsnapt moeilijker",
+		  "Het verandert in zand",
+          "Het bevriest meteen"
+		]
+	  ]
+	]
+  },
+  "Ignis Grotto": {
+	"thema": "Geschiedenis",
+	"namen": [
+	  "Voltarium I",
+	  "Voltarium II",
+	  "Voltarium III",
+      "Voltarium IV"
+	],
+	"portret": "emberflame/Voltarium",
+	"soort": "Voltarium",
+	"bewaar_ids": [
+	  "Kwartskever",
+	  "Robijnoor",
+	  "Oogbol",
+      "Prismavlinder"
+	],
+	"vragen": [
+	  [
+		[
+		  "Wie droeg in de middeleeuwen een harnas?",
+		  "Een ridder",
+		  "Een molenaar",
+          "Een bakker"
+		],
+		[
+		  "Waarin woonden veel ridders en edelen?",
+		  "In een kasteel",
+		  "In een fabriek",
+          "In een station"
+		],
+		[
+		  "Wat gebruikte een schrijver vroeger met inkt?",
+		  "Een ganzenveer",
+		  "Een toetsenbord",
+          "Een krijtje"
+		],
+		[
+		  "Wat haalden mensen vroeger met een emmer uit een put?",
+		  "Water",
+		  "Graan",
+          "Wol"
+		]
+	  ],
+	  [
+		[
+		  "Wat zijn de Drentse hunebedden?",
+		  "Oude grafmonumenten",
+		  "Romeinse badhuizen",
+          "Middeleeuwse stadspoorten"
+		],
+		[
+		  "Hoe heet een ambachtsvereniging uit een middeleeuwse stad?",
+		  "Gilde",
+		  "Legioen",
+          "Waterschap"
+		],
+		[
+		  "Wie schilderde De Nachtwacht?",
+		  "Rembrandt van Rijn",
+		  "Vincent van Gogh",
+          "Piet Mondriaan"
+		],
+		[
+		  "Waarvoor bouwden Nederlanders dijken?",
+		  "Om water tegen te houden",
+		  "Om kolen te delven",
+          "Om schepen te bouwen"
+		]
+	  ],
+	  [
+		[
+		  "Welke rivier vormde een deel van de Romeinse grens in Nederland?",
+		  "De Rijn",
+		  "De Amstel",
+          "De Vecht in Overijssel"
+		],
+		[
+		  "Wie leidde de Nederlandse Opstand tegen Filips II?",
+		  "Willem van Oranje",
+		  "Willem Barentsz",
+          "Jan Steen"
+		],
+		[
+		  "In welke stad schreef Anne Frank in het Achterhuis?",
+		  "Amsterdam",
+		  "Delft",
+          "Maastricht"
+		],
+		[
+		  "Wat was de Hanze?",
+		  "Een handelsverbond van steden",
+		  "Een kloosterorde",
+          "Een koninklijke familie"
+		]
+	  ],
+	  [
+		[
+		  "Wat werd de Zuiderzee na de aanleg van de Afsluitdijk?",
+		  "Het IJsselmeer",
+		  "De Waddenzee",
+          "De Oosterschelde"
+		],
+		[
+		  "Welke vrede maakte in 1648 een einde aan de Tachtigjarige Oorlog?",
+		  "Vrede van Münster",
+		  "Vrede van Utrecht",
+          "Vrede van Versailles"
+		],
+		[
+		  "Welke gebeurtenis leidde tot de aanleg van de Deltawerken?",
+		  "De Watersnoodramp van 1953",
+		  "De Franse Tijd",
+          "De Slag bij Nieuwpoort"
+		],
+		[
+		  "Wie speelde een hoofdrol bij de grondwetsherziening van 1848?",
+		  "Johan Rudolf Thorbecke",
+		  "Hugo de Groot",
+          "Michiel de Ruyter"
+		],
+		[
+		  "Wat kregen vrouwen in Nederland in 1919?",
+		  "Actief kiesrecht",
+		  "Het eerste paspoort",
+          "Een eigen provincie"
+		],
+		[
+		  "Hoe heet de Romeinse grens met forten en wachttorens?",
+		  "Limes",
+		  "Forum",
+          "Aquaduct"
+		]
+	  ]
+	]
+  },
+  "Sunflame Shores": {
+	"thema": "Aardrijkskunde",
+	"namen": [
+	  "Aurelon I",
+	  "Aurelon II",
+	  "Aurelon III",
+      "Aurelon IV"
+	],
+	"portret": "emberflame/Aurelon",
+	"soort": "Aurelon",
+	"bewaar_ids": [
+	  "Rifschild",
+	  "Golfdraak",
+	  "Zoutbek",
+      "Vlamkrab"
+	],
+	"vragen": [
+	  [
+		[
+		  "Aan welke zee ligt de Nederlandse westkust?",
+		  "Noordzee",
+		  "Middellandse Zee",
+          "Zwarte Zee"
+		],
+		[
+		  "Wat is een eiland?",
+		  "Land met water eromheen",
+		  "Water met land eromheen",
+          "Een hoge bergtop"
+		],
+		[
+		  "Welk land grenst aan Nederland?",
+		  "België",
+		  "Spanje",
+          "Italië"
+		],
+		[
+		  "Welke stad is de hoofdstad van Frankrijk?",
+		  "Parijs",
+		  "Lyon",
+          "Nice"
+		]
+	  ],
+	  [
+		[
+		  "Op welk werelddeel ligt Egypte?",
+		  "Afrika",
+		  "Europa",
+          "Zuid-Amerika"
+		],
+		[
+		  "In welke provincie ligt Leeuwarden?",
+		  "Friesland",
+		  "Drenthe",
+          "Zeeland"
+		],
+		[
+		  "Welke rivier stroomt door Parijs?",
+		  "Seine",
+		  "Donau",
+          "Maas"
+		],
+		[
+		  "Wat laat de legenda van een kaart zien?",
+		  "Wat de tekens betekenen",
+		  "Wie er in een stad woont",
+          "Hoe laat de zon opkomt"
+		]
+	  ],
+	  [
+		[
+		  "Welke bergketen ligt tussen Frankrijk en Spanje?",
+		  "Pyreneeën",
+		  "Alpen",
+          "Karpaten"
+		],
+		[
+		  "Welk Waddeneiland ligt het verst naar het westen van deze drie?",
+		  "Texel",
+		  "Ameland",
+          "Terschelling"
+		],
+		[
+		  "In welk land ligt de stad Porto?",
+		  "Portugal",
+		  "Italië",
+          "Kroatië"
+		],
+		[
+		  "Welke oceaan ligt tussen Afrika en Zuid-Amerika?",
+		  "Atlantische Oceaan",
+		  "Stille Oceaan",
+          "Indische Oceaan"
+		]
+	  ],
+	  [
+		[
+		  "Welke zeestraat ligt tussen Spanje en Marokko?",
+		  "Straat van Gibraltar",
+		  "Straat van Dover",
+          "Bosporus"
+		],
+		[
+		  "In welke zee mondt de Donau uit?",
+		  "Zwarte Zee",
+		  "Oostzee",
+          "Adriatische Zee"
+		],
+		[
+		  "Welke Europese hoofdstad ligt aan de Taag?",
+		  "Lissabon",
+		  "Madrid",
+          "Athene"
+		],
+		[
+		  "Welke twee landen delen het Titicacameer?",
+		  "Peru en Bolivia",
+		  "Brazilië en Uruguay",
+          "Chili en Argentinië"
+		],
+		[
+		  "Welke denkbeeldige lijn scheidt het noordelijk en zuidelijk halfrond?",
+		  "Evenaar",
+		  "Nulmeridiaan",
+          "Poolcirkel"
+		],
+		[
+		  "Hoe heet het gebied waaruit water naar één rivier afstroomt?",
+		  "Stroomgebied",
+		  "Hoogvlakte",
+          "Landengte"
+		]
+	  ]
+	]
+  },
+  "Flarefell Marsh": {
+	"thema": "Sport",
+	"namen": [
+	  "Gyralune I",
+	  "Gyralune II",
+	  "Gyralune III",
+      "Gyralune IV"
+	],
+	"portret": "emberflame/Gyralune",
+	"vragen": [
+	  [
+		[
+		  "Waarmee sla je een tennisbal?",
+		  "Racket",
+		  "Knuppel",
+          "Hockeystick"
+		],
+		[
+		  "Op welke ondergrond rijden schaatsers?",
+		  "IJs",
+		  "Zand",
+          "Gras"
+		],
+		[
+		  "Welke speler mag in het eigen strafschopgebied de bal pakken?",
+		  "Keeper",
+		  "Spits",
+          "Rechtsback"
+		]
+	  ],
+	  [
+		[
+		  "Bij welke stad hoort Ajax?",
+		  "Amsterdam",
+		  "Rotterdam",
+          "Eindhoven"
+		],
+		[
+		  "Welke kleur heeft een gewone tennisbal meestal?",
+		  "Geel",
+		  "Blauw",
+          "Zwart"
+		],
+		[
+		  "Hoeveel ijzers zitten er onder één norenschaats?",
+		  "Eén",
+		  "Twee",
+          "Vier"
+		]
+	  ],
+	  [
+		[
+		  "Hoe heet nul bij tennis?",
+		  "Love",
+		  "Let",
+          "Ace"
+		],
+		[
+		  "Welke club speelt thuis in De Kuip?",
+		  "Feyenoord",
+		  "PSV",
+          "FC Utrecht"
+		],
+		[
+		  "Hoe lang is een ronde op een standaard langebaan?",
+		  "400 meter",
+		  "200 meter",
+          "800 meter"
+		]
+	  ],
+	  [
+		[
+		  "Hoeveel punten heb je bij tennis na deuce achter elkaar nodig om de game te winnen?",
+		  "Twee",
+		  "Drie",
+          "Vier"
+		],
+		[
+		  "Welke stad is start en finish van de Elfstedentocht?",
+		  "Leeuwarden",
+		  "Sneek",
+          "Dokkum"
+		],
+		[
+		  "Bij welke club hoort het Philips Stadion?",
+		  "PSV",
+		  "Ajax",
+          "AZ"
+		],
+		[
+		  "Hoe heet een geldige tennisservice die de ontvanger niet raakt?",
+		  "Ace",
+		  "Volley",
+          "Lob"
+		],
+		[
+		  "Welke afstand heet bij het langebaanschaatsen de sprint van één en een kwart ronde?",
+		  "500 meter",
+		  "1000 meter",
+          "1500 meter"
+		]
+	  ]
+	],
+	"soort": "Gyralune",
+	"bewaar_ids": [
+	  "Mosmaat",
+	  "Lotuslicht",
+	  "Dauwspook",
+      "Schemerfee"
+	]
+  },
+  "IJskom": {
+	"soort": "AetherWeave",
+	"zeldzaam": "LuminaWeave",
+	"thema": "Water",
+	"namen": [
+	  "AetherWeave I",
+	  "AetherWeave II",
+	  "AetherWeave III",
+      "LuminaWeave IV"
+	],
+	"portret": "moon/AetherWeave",
+	"vragen": [
+	  [
+		[
+		  "Hoe heet bevroren water?",
+		  "IJs",
+		  "Stoom",
+          "Mist"
+		],
+		[
+		  "Wat valt er uit een regenwolk?",
+		  "Druppels",
+		  "Zand",
+          "Rook"
+		],
+		[
+		  "Wat wordt een ijsblokje als het smelt?",
+		  "Water",
+		  "Zout",
+          "Lucht"
+		]
+	  ],
+	  [
+		[
+		  "Hoe heet water in gasvorm?",
+		  "Waterdamp",
+		  "Hagel",
+          "Rijp"
+		],
+		[
+		  "Waar vind je vooral zout water?",
+		  "In zee",
+		  "In een regenplas",
+          "In een beek"
+		],
+		[
+		  "Wat gebeurt met een natte doek die droogt?",
+		  "Water verdampt",
+		  "Water bevriest",
+          "Water wordt zand"
+		]
+	  ],
+	  [
+		[
+		  "Hoe heet waterdamp die druppeltjes wordt?",
+		  "Condensatie",
+		  "Verdamping",
+          "Bevriezing"
+		],
+		[
+		  "Welke stof blijft achter als je zeewater helemaal verdampt?",
+		  "Zout",
+		  "IJs",
+          "Waterdamp"
+		],
+		[
+		  "Waaruit bestaat mist vooral?",
+		  "Kleine druppeltjes",
+		  "Droog zand",
+          "Onzichtbare waterdamp"
+		]
+	  ],
+	  [
+		[
+		  "Hoe heet de reis van water via wolken en regen?",
+		  "Waterkringloop",
+		  "Voedselketen",
+          "Gesteentekringloop"
+		],
+		[
+		  "Waarom drijft gewoon ijs op water?",
+		  "IJs heeft een lagere dichtheid",
+		  "IJs heeft geen massa",
+          "IJs is altijd hol"
+		],
+		[
+		  "Wat gebeurt er bij sublimatie van ijs?",
+		  "Het wordt direct damp",
+		  "Het wordt eerst vloeibaar",
+          "Het wordt zout"
+		],
+		[
+		  "Wat is grondwater?",
+		  "Water onder het aardoppervlak",
+		  "Water in een wolk",
+          "Water op een blad"
+		],
+		[
+		  "Welke proef levert uit zout water weer zoet water op?",
+		  "Damp opvangen en afkoelen",
+		  "Alleen roeren",
+          "Zand toevoegen"
+		]
+	  ]
+	]
+  },
+  "Sporenvallei": {
+	"soort": "Flarelotus",
+	"zeldzaam": "Flarelotus Zilver",
+	"thema": "Evolutie",
+	"namen": [
+	  "Flarelotus I",
+	  "Flarelotus II",
+	  "Flarelotus III",
+      "Flarelotus IV"
+	],
+	"portret": "moon/Flarelotus",
+	"vragen": [
+	  [
+		[
+		  "Welk kenmerk kan een dier van zijn ouders erven?",
+		  "Vachtkleur",
+		  "Een moddervlek",
+          "Een halsband"
+		],
+		[
+		  "Wat vertelt een fossiel ons?",
+		  "Wat er vroeger leefde",
+		  "Hoe laat het is",
+          "Waar het morgen regent"
+		],
+		[
+		  "Hoe noemen we de jongen van een dier?",
+		  "Nakomelingen",
+		  "Voorouders",
+          "Buren"
+		]
+	  ],
+	  [
+		[
+		  "Wat betekent variatie binnen een soort?",
+		  "Individuen verschillen",
+		  "Alle dieren zijn even groot",
+          "Elk dier is een andere soort"
+		],
+		[
+		  "Wat betekent uitgestorven?",
+		  "Geen levend exemplaar meer",
+		  "Alle dieren slapen",
+          "Alle dieren verhuizen"
+		],
+		[
+		  "Wat is een voorouder?",
+		  "Een familielid uit een eerdere generatie",
+		  "Een nakomeling",
+          "Een buur"
+		]
+	  ],
+	  [
+		[
+		  "Wat beschrijft evolutie?",
+		  "Verandering over generaties",
+		  "Groei van één jong",
+          "Verlies van een veer"
+		],
+		[
+		  "Welke eigenschap kan een dier helpen zich te verbergen?",
+		  "Schutkleur",
+		  "Een luide roep",
+          "Een opvallende glans"
+		],
+		[
+		  "Welke resten kunnen fossielen worden?",
+		  "Ook afdrukken van bladeren",
+		  "Alleen botten",
+          "Alleen schelpen"
+		]
+	  ],
+	  [
+		[
+		  "Wat kan een erfelijke eigenschap algemener maken?",
+		  "Dragers krijgen meer nakomelingen",
+		  "Eén dier oefent veel",
+          "Een dier wil veranderen"
+		],
+		[
+		  "Wat is een mutatie?",
+		  "Een verandering in DNA",
+		  "Een verandering van het weer",
+          "Een aangeleerde truc"
+		],
+		[
+		  "Wat toont een evolutionaire stamboom?",
+		  "Verwantschap tussen soorten",
+		  "De leeftijd van elk dier",
+          "De grootte van elk nest"
+		],
+		[
+		  "Wat betekent een gemeenschappelijke voorouder?",
+		  "Twee lijnen stammen ervan af",
+		  "Twee soorten eten hetzelfde",
+          "Twee dieren wonen samen"
+		],
+		[
+		  "Wat kan langdurige scheiding van populaties bevorderen?",
+		  "Het ontstaan van nieuwe soorten",
+		  "Het verdwijnen van alle verschillen",
+          "Het stoppen van alle erfelijkheid"
+		]
+	  ]
+	]
+  },
+  "Vleugelkam": {
+	"soort": "AeroCoreWing",
+	"zeldzaam": "ZephyrAeroWing",
+	"thema": "Aerodynamica",
+	"namen": [
+	  "AeroCoreWing I",
+	  "AeroCoreWing II",
+	  "AeroCoreWing III",
+      "ZephyrAeroWing IV"
+	],
+	"portret": "moon/AeroCoreWing",
+	"vragen": [
+	  [
+		[
+		  "Waarmee vangt een zeilboot wind?",
+		  "Een zeil",
+		  "Een anker",
+          "Een emmer"
+		],
+		[
+		  "Wat is wind?",
+		  "Bewegende lucht",
+		  "Stilstaand water",
+          "Vast gesteente"
+		],
+		[
+		  "Wat remt een vallende parachutist af?",
+		  "Een open parachute",
+		  "Een helm alleen",
+          "De kleur van het pak"
+		]
+	  ],
+	  [
+		[
+		  "Wat ondervindt een fietser van tegenwind?",
+		  "Meer luchtweerstand",
+		  "Minder zwaartekracht",
+          "Meer drijfvermogen"
+		],
+		[
+		  "Waarmee stuurt een piloot de luchtstroom rond een vliegtuig?",
+		  "Roeren",
+		  "Wielen",
+          "Stoelen"
+		],
+		[
+		  "Wat helpt een zweefvliegtuig omhoog?",
+		  "Stijgende lucht",
+		  "Een zware koffer",
+          "Ingeklapte vleugels"
+		]
+	  ],
+	  [
+		[
+		  "Hoe heet de draagkracht van een vleugel?",
+		  "Lift",
+		  "Massa",
+          "Wrijving in een lager"
+		],
+		[
+		  "Welke vorm geeft vaak minder luchtweerstand?",
+		  "Een stroomlijn",
+		  "Een platte muur",
+          "Een open kom"
+		],
+		[
+		  "Waarom hurkt een schaatser bij hoge snelheid?",
+		  "Kleiner frontaal oppervlak",
+		  "Meer lichaamsgewicht",
+          "Langere ijzers"
+		]
+	  ],
+	  [
+		[
+		  "Wat is thermiek?",
+		  "Opstijgende warme lucht",
+		  "Een soort neerslag",
+          "Een magnetische kracht"
+		],
+		[
+		  "Wat is een windtunnel?",
+		  "Een ruimte met regelbare luchtstroom",
+		  "Een ondergrondse rivier",
+          "Een vacuümkamer"
+		],
+		[
+		  "Wat is turbulentie?",
+		  "Onregelmatig wervelende stroming",
+		  "Volkomen stille lucht",
+          "Een vaste stof"
+		],
+		[
+		  "Welke kracht wijst bij weerstand tegen de relatieve beweging in?",
+		  "Luchtweerstand",
+		  "Gewicht altijd",
+          "Lift altijd"
+		],
+		[
+		  "Waarom werkt een gewone vliegtuigvleugel niet in vacuüm?",
+		  "Er stroomt geen lucht langs",
+		  "De vleugel is te koud",
+          "Er is nergens zwaartekracht"
+		]
+	  ]
+	]
+  },
+  "Atoomkloof": {
+	"soort": "InfernoSpiral",
+	"zeldzaam": "EmberVortex",
+	"thema": "Elementen & moleculen",
+	"namen": [
+	  "InfernoSpiral I",
+	  "InfernoSpiral II",
+	  "InfernoSpiral III",
+      "EmberVortex IV"
+	],
+	"portret": "moon/InfernoSpiral",
+	"vragen": [
+	  [
+		[
+		  "Wat is goud?",
+		  "Een element",
+		  "Een planeet",
+          "Een wolk"
+		],
+		[
+		  "Wat is het symbool voor zuurstof?",
+		  "O",
+		  "Fe",
+          "Na"
+		],
+		[
+		  "Welk materiaal is een metaal?",
+		  "IJzer",
+		  "Hout",
+          "Glas"
+		]
+	  ],
+	  [
+		[
+		  "Wat stelt H voor in het periodiek systeem?",
+		  "Waterstof",
+		  "Helium",
+          "Hafnium"
+		],
+		[
+		  "Hoe heet een groep aan elkaar gebonden atomen als afzonderlijk deeltje?",
+		  "Molecuul",
+		  "Cel",
+          "Druppel"
+		],
+		[
+		  "Welke formule hoort bij water?",
+		  "H₂O",
+		  "CO₂",
+          "O₂"
+		]
+	  ],
+	  [
+		[
+		  "Welk element heeft het symbool Fe?",
+		  "IJzer",
+		  "Fluor",
+          "Fosfor"
+		],
+		[
+		  "Hoeveel zuurstofatomen zitten in één CO₂-molecuul?",
+		  "Twee",
+		  "Eén",
+          "Drie"
+		],
+		[
+		  "Welk van deze stoffen bestaat uit één soort atomen?",
+		  "Zuiver koper",
+		  "Water",
+          "Koolstofdioxide"
+		]
+	  ],
+	  [
+		[
+		  "Wat bepaalt welk element een atoom is?",
+		  "Het aantal protonen",
+		  "De temperatuur",
+          "Het aantal moleculen"
+		],
+		[
+		  "Wat geeft het atoomnummer aan?",
+		  "Het aantal protonen",
+		  "De kleur van het element",
+          "Het aantal neutronen altijd"
+		],
+		[
+		  "Welke formule hoort bij stikstofgas?",
+		  "N₂",
+		  "Na",
+          "Ne"
+		],
+		[
+		  "Welk element is een edelgas?",
+		  "Neon",
+		  "Nikkel",
+          "Natrium"
+		],
+		[
+		  "Wat betekent de kleine 4 in CH₄?",
+		  "Vier waterstofatomen",
+		  "Vier koolstofatomen",
+          "Vier moleculen"
+		]
+	  ]
+	]
+  },
+  "Zonnekrater": {
+    "soort": "SolarVortexSwirl",
+    "zeldzaam": "AuroraVortexSwirl",
+    "thema": "Energie en rekenen",
+    "namen": [
+      "SolarVortexSwirl I",
+      "SolarVortexSwirl II",
+      "SolarVortexSwirl III",
+      "AuroraVortexSwirl IV"
     ],
+    "portret": "moon/SolarVortexSwirl",
     "vragen": [
       [
         [
-          "Hoe heet gloeiend gesteente dat uit een vulkaan stroomt?",
-          "Lava",
-          "IJs",
-          "Klei"
+          "Welke bron laat een zonnepaneel stroom leveren?",
+          "Zonlicht",
+          "Zand",
+          "Schaduw"
         ],
         [
-          "Wat is het heetst?",
-          "Verse lava",
-          "Rivierzand",
-          "Sneeuw"
+          "Wat slaat energie op voor een zaklamp?",
+          "Batterij",
+          "Schakelaar",
+          "Handvat"
         ],
         [
-          "Wat kan een vulkaan bij een uitbarsting de lucht in blazen?",
-          "As",
-          "Boomwortels",
-          "IJspegels"
+          "Welke energie voel je bij een warme kruik?",
+          "Warmte",
+          "Geluid",
+          "Licht"
         ],
         [
-          "Wat gebeurt er als lava helemaal afkoelt?",
-          "Ze wordt steen",
-          "Ze wordt hout",
-          "Ze wordt zout"
+          "Een lamp gebruikt 2 joule per seconde. Hoeveel in 3 seconden?",
+          "6 joule",
+          "5 joule",
+          "9 joule"
+        ],
+        [
+          "Je hebt 8 joule en gebruikt er 3. Hoeveel blijft over?",
+          "5 joule",
+          "11 joule",
+          "3 joule"
         ]
       ],
       [
         [
-          "Hoe heet gesmolten gesteente onder de grond?",
-          "Magma",
-          "Lava",
-          "Grind"
+          "Welke bron drijft een windturbine aan?",
+          "Bewegende lucht",
+          "Kolen",
+          "Aardgas"
         ],
         [
-          "Hoe heet de komvormige opening boven op een vulkaan?",
-          "Krater",
-          "Duin",
-          "Gletsjer"
+          "Wat doet een lamp met elektrische energie?",
+          "Maakt licht en warmte",
+          "Maakt alleen gewicht",
+          "Maakt water"
         ],
         [
-          "Wat kan ontstaan als een vulkaan boven zee uitgroeit?",
-          "Een eiland",
-          "Een ijsberg",
-          "Een zandstorm"
+          "Waaruit haalt je lichaam energie?",
+          "Voedsel",
+          "Een schaduw",
+          "Het geluid van een bel"
         ],
         [
-          "Waarom blijft een laag oude lava hard?",
-          "De lava is gestold",
-          "De lava is gaan koken",
-          "De lava is gaan zweven"
+          "Een batterij levert 20 joule. Twee lampen delen dat gelijk. Hoeveel krijgt elk?",
+          "10 joule",
+          "5 joule",
+          "40 joule"
+        ],
+        [
+          "Elke lamp gebruikt 4 joule. Wat gebruiken drie lampen samen?",
+          "12 joule",
+          "7 joule",
+          "16 joule"
         ]
       ],
       [
         [
-          "Welk vulkanisch gesteente zit vaak vol gaatjes?",
-          "Puimsteen",
-          "Marmer",
-          "Graniet"
+          "Wat heeft een rijdende fiets door zijn snelheid?",
+          "Bewegingsenergie",
+          "Alleen lichtenergie",
+          "Geen energie"
         ],
         [
-          "Wat duwt magma soms omhoog wanneer de druk afneemt?",
-          "Uitzettende gasbellen",
-          "Groeiende boomwortels",
-          "Vallende regendruppels"
+          "Wat sla je op als je een veer indrukt?",
+          "Elastische energie",
+          "Lichtenergie",
+          "Kernenergie"
         ],
         [
-          "Hoe heet het kanaal waardoor magma naar de krater stijgt?",
-          "Kraterpijp",
-          "Rivierbedding",
-          "Gletsjerspleet"
+          "Welke energiebron is hernieuwbaar?",
+          "Zonlicht",
+          "Aardolie",
+          "Steenkool"
         ],
         [
-          "Welke lava stroomt het makkelijkst uit over vlak terrein?",
-          "Dunvloeibare lava",
-          "Stroperige lava",
-          "Gestolde lava"
+          "Een lamp van 5 watt brandt 4 seconden. Hoeveel energie gebruikt hij?",
+          "20 joule",
+          "9 joule",
+          "1 joule"
+        ],
+        [
+          "Een paneel levert 12 watt en een ander 8 watt. Hoeveel samen?",
+          "20 watt",
+          "4 watt",
+          "96 watt"
         ]
       ],
       [
         [
-          "Wat is obsidiaan?",
-          "Vulkanisch glas",
-          "Versteend hout",
-          "Gelaagde klei"
+          "Wat is de eenheid van energie?",
+          "Joule",
+          "Watt",
+          "Meter"
         ],
         [
-          "Welke vorm heeft een schildvulkaan?",
-          "Breed met flauwe hellingen",
-          "Smal met rechte wanden",
-          "Een diepe smalle geul"
+          "Wat meet je in watt?",
+          "Vermogen",
+          "Massa",
+          "Afstand"
         ],
         [
-          "Hoe heet een grote kom die ontstaat als een vulkaan inzakt?",
-          "Caldera",
-          "Delta",
-          "Moraine"
+          "Wat gebeurt bij remmen met veel bewegingsenergie?",
+          "Ze wordt warmte",
+          "Ze verdwijnt volledig",
+          "Ze wordt massa van de fiets"
         ],
         [
-          "Wat meet een seismometer bij een vulkaan?",
-          "Trillingen van de grond",
-          "De kleur van de lava",
-          "De dikte van de wolken"
+          "Wat zegt behoud van energie?",
+          "Energie kan van vorm veranderen",
+          "Energie verdwijnt bij wrijving",
+          "Alle energie is licht"
         ],
         [
-          "Wat is een pyroclastische stroom?",
-          "Heet gas met as en puin",
-          "Smeltwater met ijs",
-          "Wind met woestijnzand"
+          "Welke energie neemt toe als je een steen optilt?",
+          "Zwaarte-energie",
+          "Geluidsenergie",
+          "Chemische energie"
         ],
         [
-          "Wat gebeurt er vaak met gas in stroperig magma?",
-          "Het ontsnapt moeilijker",
-          "Het verandert in zand",
-          "Het bevriest meteen"
+          "Een motor gebruikt 100 joule. Hij zet 75 joule om in beweging. Wat is het rendement?",
+          "75%",
+          "25%",
+          "175%"
+        ],
+        [
+          "Een lamp van 10 watt brandt 2 uur. Hoeveel energie gebruikt hij?",
+          "20 Wh",
+          "5 Wh",
+          "12 Wh"
+        ],
+        [
+          "Een batterij van 60 Wh voedt een lamp van 15 W. Hoelang kan die ideaal branden?",
+          "4 uur",
+          "3 uur",
+          "6 uur"
         ]
       ]
     ]
   },
-  "Ignis Grotto": {
-    "thema": "Geschiedenis",
-    "namen": [
-      "Voltarium I",
-      "Voltarium II",
-      "Voltarium III",
-      "Voltarium IV"
+  "Appelgaard": {
+    "soort": "Appelavine",
+    "gebied": "Appelgaard",
+    "wereld": 0,
+    "thuis": [
+      21,
+      0,
+      26
     ],
-    "portret": "emberflame/Voltarium",
-    "soort": "Voltarium",
-    "bewaar_ids": [
-      "Kwartskever",
-      "Robijnoor",
-      "Oogbol",
-      "Prismavlinder"
+    "thema": "Aftrekken",
+    "portret": "atlas/Appelavine",
+    "namen": [
+      "Appelavine I",
+      "Appelavine II",
+      "Appelavine III",
+      "Appelavine IV"
+    ],
+    "bewerking": "−",
+    "grenzen": [
+      [
+        5,
+        4
+      ],
+      [
+        12,
+        9
+      ],
+      [
+        35,
+        25
+      ],
+      [
+        85,
+        48
+      ]
+    ]
+  },
+  "Nestweide": {
+    "soort": "Nidareon",
+    "gebied": "Nestweide",
+    "wereld": 0,
+    "thuis": [
+      -40,
+      0,
+      16
+    ],
+    "thema": "Disneyfilms",
+    "portret": "atlas/Nidareon",
+    "namen": [
+      "Nidareon I",
+      "Nidareon II",
+      "Nidareon III",
+      "Nidareon IV"
     ],
     "vragen": [
       [
         [
-          "Wie droeg in de middeleeuwen een harnas?",
-          "Een ridder",
-          "Een molenaar",
-          "Een bakker"
+          "Wie verliest een glazen muiltje?",
+          "Assepoester",
+          "Ariël",
+          "Elsa"
         ],
         [
-          "Waarin woonden veel ridders en edelen?",
-          "In een kasteel",
-          "In een fabriek",
-          "In een station"
+          "Wie heeft een zus die Anna heet?",
+          "Elsa",
+          "Belle",
+          "Jasmine"
         ],
         [
-          "Wat gebruikte een schrijver vroeger met inkt?",
-          "Een ganzenveer",
-          "Een toetsenbord",
-          "Een krijtje"
-        ],
-        [
-          "Wat haalden mensen vroeger met een emmer uit een put?",
-          "Water",
-          "Graan",
-          "Wol"
+          "Welk dier is Simba?",
+          "Leeuw",
+          "Beer",
+          "Tijger"
         ]
       ],
       [
         [
-          "Wat zijn de Drentse hunebedden?",
-          "Oude grafmonumenten",
-          "Romeinse badhuizen",
-          "Middeleeuwse stadspoorten"
+          "Wie is het vliegende olifantje?",
+          "Dombo",
+          "Baloe",
+          "Bambi"
         ],
         [
-          "Hoe heet een ambachtsvereniging uit een middeleeuwse stad?",
-          "Gilde",
-          "Legioen",
-          "Waterschap"
+          "Wie wil als zeemeermin op het land leven?",
+          "Ariël",
+          "Vaiana",
+          "Rapunzel"
+        ],
+        [
+          "In welke film woont Olaf?",
+          "Frozen",
+          "Aladdin",
+          "Pinokkio"
+        ]
+      ],
+      [
+        [
+          "Wie vindt een geest in een olielamp?",
+          "Aladdin",
+          "Peter Pan",
+          "Tarzan"
+        ],
+        [
+          "Wat groeit bij Pinokkio als hij liegt?",
+          "Zijn neus",
+          "Zijn oren",
+          "Zijn voeten"
+        ],
+        [
+          "Wie is de beer uit Jungle Boek?",
+          "Baloe",
+          "Simba",
+          "Stampertje"
+        ]
+      ],
+      [
+        [
+          "Welke prinses heeft een kameleon als vriend?",
+          "Rapunzel",
+          "Jasmine",
+          "Doornroosje"
+        ],
+        [
+          "Hoe heet de familie in Encanto?",
+          "Madrigal",
+          "Andersen",
+          "Darling"
+        ],
+        [
+          "Wie leert Simba over Hakuna Matata?",
+          "Timon en Pumbaa",
+          "Baloe en Bagheera",
+          "Anna en Elsa"
+        ],
+        [
+          "Wie vaart met Vaiana mee als halfgod?",
+          "Maui",
+          "Hades",
+          "Hercules"
+        ],
+        [
+          "In welke film wordt Tiana een kikker?",
+          "De prinses en de kikker",
+          "Belle en het Beest",
+          "De kleine zeemeermin"
+        ]
+      ]
+    ]
+  },
+  "Rietveld": {
+    "soort": "Tijgersport",
+    "gebied": "Rietveld",
+    "wereld": 0,
+    "thuis": [
+      22,
+      0,
+      -29
+    ],
+    "thema": "Spelling",
+    "portret": "atlas/Tijgersport",
+    "namen": [
+      "Tijgersport I",
+      "Tijgersport II",
+      "Tijgersport III",
+      "Tijgersport IV"
+    ],
+    "vragen": [
+      [
+        [
+          "Welk huisdier miauwt? Kies de juiste spelling.",
+          "kat",
+          "katt",
+          "kad"
+        ],
+        [
+          "Wat heeft een stam en takken? Kies de juiste spelling.",
+          "boom",
+          "booom",
+          "boomh"
+        ],
+        [
+          "Waarop trap je naar school? Kies de juiste spelling.",
+          "fiets",
+          "fiez",
+          "fieds"
+        ]
+      ],
+      [
+        [
+          "Welk dier heeft lange oren en huppelt? Kies de juiste spelling.",
+          "konijn",
+          "konein",
+          "konnijn"
+        ],
+        [
+          "Waar geeft de juf les? Kies de juiste spelling.",
+          "school",
+          "sgool",
+          "schoohl"
+        ],
+        [
+          "Welk dier heeft veren? Kies de juiste spelling.",
+          "vogel",
+          "voogel",
+          "voggel"
+        ]
+      ],
+      [
+        [
+          "Hoe schrijf je het meervoud van fiets? Kies de juiste spelling.",
+          "fietsen",
+          "fietzen",
+          "viedsen"
+        ],
+        [
+          "Wie bakt brood? Kies de juiste spelling.",
+          "bakker",
+          "baker",
+          "bakkker"
+        ],
+        [
+          "Waarmee open je een slot? Kies de juiste spelling.",
+          "sleutel",
+          "sleuttel",
+          "sleutell"
+        ]
+      ],
+      [
+        [
+          "Wat groeit er vaak in het herfstbos? Kies de juiste spelling.",
+          "paddenstoel",
+          "paddestoell",
+          "padestoell"
+        ],
+        [
+          "Welk woord betekent ‘meteen’? Kies de juiste spelling.",
+          "onmiddellijk",
+          "onmiddelijk",
+          "onmidellijk"
+        ],
+        [
+          "Hoe ben je als je graag iets wilt weten? Kies de juiste spelling.",
+          "nieuwsgierig",
+          "nieuwschierig",
+          "nieuwsgierich"
+        ],
+        [
+          "Waar kun je boeken lenen? Kies de juiste spelling.",
+          "bibliotheek",
+          "biblotheek",
+          "biblioteek"
+        ],
+        [
+          "Wat krijg je als je iets leuks niet verwacht? Kies de juiste spelling.",
+          "verrassing",
+          "verassingg",
+          "verraszing"
+        ]
+      ]
+    ]
+  },
+  "Magneetvlakte": {
+    "soort": "Magnetrekor",
+    "gebied": "Magneetvlakte",
+    "wereld": 1,
+    "thuis": [
+      -9,
+      0,
+      -27
+    ],
+    "thema": "Vermenigvuldigen",
+    "portret": "atlas/Magnetrekor",
+    "namen": [
+      "Magnetrekor I",
+      "Magnetrekor II",
+      "Magnetrekor III",
+      "Magnetrekor IV"
+    ],
+    "bewerking": "×",
+    "grenzen": [
+      [
+        3,
+        4
+      ],
+      [
+        5,
+        6
+      ],
+      [
+        9,
+        9
+      ],
+      [
+        12,
+        12
+      ]
+    ]
+  },
+  "Gloeirand": {
+    "soort": "Sonnekrater",
+    "gebied": "Gloeirand",
+    "wereld": 1,
+    "thuis": [
+      28,
+      0,
+      19
+    ],
+    "thema": "Getallenreeksen",
+    "portret": "atlas/Sonnekrater",
+    "namen": [
+      "Sonnekrater I",
+      "Sonnekrater II",
+      "Sonnekrater III",
+      "Sonnekrater IV"
+    ],
+    "vragen": [
+      [
+        [
+          "Vul aan: 1, 3, 5, …",
+          "7",
+          "9",
+          "6"
+        ],
+        [
+          "Vul aan: 2, 4, 6, …",
+          "8",
+          "10",
+          "7"
+        ],
+        [
+          "Vul aan: 5, 10, 15, …",
+          "20",
+          "22",
+          "19"
+        ]
+      ],
+      [
+        [
+          "Vul aan: 20, 17, 14, …",
+          "11",
+          "13",
+          "10"
+        ],
+        [
+          "Vul aan: 3, 7, 11, …",
+          "15",
+          "17",
+          "14"
+        ],
+        [
+          "Vul aan: 2, 4, 8, …",
+          "16",
+          "18",
+          "15"
+        ]
+      ],
+      [
+        [
+          "Vul aan: 81, 27, 9, …",
+          "3",
+          "5",
+          "2"
+        ],
+        [
+          "Vul aan: 1, 4, 9, 16, …",
+          "25",
+          "27",
+          "24"
+        ],
+        [
+          "Vul aan: 1, 1, 2, 3, 5, …",
+          "8",
+          "10",
+          "7"
+        ]
+      ],
+      [
+        [
+          "Vul aan: 2, 5, 9, 14, …",
+          "20",
+          "22",
+          "19"
+        ],
+        [
+          "Vul aan: 3, 6, 12, 24, …",
+          "48",
+          "50",
+          "47"
+        ],
+        [
+          "Vul aan: 64, 32, 16, 8, …",
+          "4",
+          "6",
+          "3"
+        ],
+        [
+          "Vul aan: 1, 2, 4, 7, 11, …",
+          "16",
+          "18",
+          "15"
+        ],
+        [
+          "Vul aan: 2, 3, 5, 8, 13, …",
+          "21",
+          "23",
+          "20"
+        ]
+      ]
+    ]
+  },
+  "Schemerbaai": {
+    "soort": "Psychogator",
+    "gebied": "Schemerbaai",
+    "wereld": 1,
+    "thuis": [
+      -8,
+      0,
+      31
+    ],
+    "thema": "Beroemde Nederlanders",
+    "portret": "atlas/Psychogator",
+    "namen": [
+      "Psychogator I",
+      "Psychogator II",
+      "Psychogator III",
+      "Psychogator IV"
+    ],
+    "vragen": [
+      [
+        [
+          "Wie schilderde Zonnebloemen?",
+          "Vincent van Gogh",
+          "Johan Cruijff",
+          "Annie M.G. Schmidt"
+        ],
+        [
+          "Wie was beroemd als voetballer?",
+          "Johan Cruijff",
+          "Rembrandt van Rijn",
+          "André Kuipers"
+        ],
+        [
+          "Wie bedacht Nijntje?",
+          "Dick Bruna",
+          "Piet Mondriaan",
+          "Vincent van Gogh"
+        ]
+      ],
+      [
+        [
+          "Wie schreef Jip en Janneke?",
+          "Annie M.G. Schmidt",
+          "Dick Bruna",
+          "Rembrandt van Rijn"
         ],
         [
           "Wie schilderde De Nachtwacht?",
           "Rembrandt van Rijn",
-          "Vincent van Gogh",
+          "Johannes Vermeer",
           "Piet Mondriaan"
         ],
         [
-          "Waarvoor bouwden Nederlanders dijken?",
-          "Om water tegen te houden",
-          "Om kolen te delven",
-          "Om schepen te bouwen"
+          "Wie vloog als astronaut naar het ISS?",
+          "André Kuipers",
+          "Johan Cruijff",
+          "Erasmus"
         ]
       ],
       [
         [
-          "Welke rivier vormde een deel van de Romeinse grens in Nederland?",
-          "De Rijn",
-          "De Amstel",
-          "De Vecht in Overijssel"
-        ],
-        [
-          "Wie leidde de Nederlandse Opstand tegen Filips II?",
-          "Willem van Oranje",
-          "Willem Barentsz",
+          "Wie maakte schilderijen met zwarte lijnen en kleurvlakken?",
+          "Piet Mondriaan",
+          "Frans Hals",
           "Jan Steen"
         ],
         [
-          "In welke stad schreef Anne Frank in het Achterhuis?",
-          "Amsterdam",
-          "Delft",
-          "Maastricht"
+          "Wie won goud met de bijnaam de Vliegende Huisvrouw?",
+          "Fanny Blankers-Koen",
+          "Ireen Wüst",
+          "Sifan Hassan"
         ],
         [
-          "Wat was de Hanze?",
-          "Een handelsverbond van steden",
-          "Een kloosterorde",
-          "Een koninklijke familie"
+          "Wie schreef Oorlogswinter?",
+          "Jan Terlouw",
+          "Dick Bruna",
+          "Willem Barentsz"
         ]
       ],
       [
         [
-          "Wat werd de Zuiderzee na de aanleg van de Afsluitdijk?",
-          "Het IJsselmeer",
-          "De Waddenzee",
-          "De Oosterschelde"
+          "Wie schilderde Meisje met de parel?",
+          "Johannes Vermeer",
+          "Piet Mondriaan",
+          "Jan Steen"
         ],
         [
-          "Welke vrede maakte in 1648 een einde aan de Tachtigjarige Oorlog?",
-          "Vrede van Münster",
-          "Vrede van Utrecht",
-          "Vrede van Versailles"
+          "Wie ontwierp de rood-blauwe stoel?",
+          "Gerrit Rietveld",
+          "Hendrik Lorentz",
+          "Jan Vermeer"
         ],
         [
-          "Welke gebeurtenis leidde tot de aanleg van de Deltawerken?",
-          "De Watersnoodramp van 1953",
-          "De Franse Tijd",
-          "De Slag bij Nieuwpoort"
+          "Wie schreef De brief voor de koning?",
+          "Tonke Dragt",
+          "Annie M.G. Schmidt",
+          "Carry Slee"
         ],
         [
-          "Wie speelde een hoofdrol bij de grondwetsherziening van 1848?",
-          "Johan Rudolf Thorbecke",
-          "Hugo de Groot",
-          "Michiel de Ruyter"
+          "Wie ontdekte de maan Titan?",
+          "Christiaan Huygens",
+          "Willem Barentsz",
+          "Erasmus"
         ],
         [
-          "Wat kregen vrouwen in Nederland in 1919?",
-          "Actief kiesrecht",
-          "Het eerste paspoort",
-          "Een eigen provincie"
-        ],
-        [
-          "Hoe heet de Romeinse grens met forten en wachttorens?",
-          "Limes",
-          "Forum",
-          "Aquaduct"
+          "Wie maakte prenten met onmogelijke trappen?",
+          "M.C. Escher",
+          "Frans Hals",
+          "Vincent van Gogh"
         ]
       ]
     ]
   },
-  "Sunflame Shores": {
-    "thema": "Aardrijkskunde",
-    "namen": [
-      "Aurelon I",
-      "Aurelon II",
-      "Aurelon III",
-      "Aurelon IV"
+  "Glaskoepel": {
+    "soort": "Aeriovitre",
+    "gebied": "Glaskoepel",
+    "wereld": 2,
+    "thuis": [
+      -0.81,
+      -0.26,
+      0.52
     ],
-    "portret": "emberflame/Aurelon",
-    "soort": "Aurelon",
-    "bewaar_ids": [
-      "Rifschild",
-      "Golfdraak",
-      "Zoutbek",
-      "Vlamkrab"
+    "thema": "Klassieke componisten",
+    "portret": "atlas/Aeriovitre",
+    "namen": [
+      "Aeriovitre I",
+      "Aeriovitre II",
+      "Aeriovitre III",
+      "Aeriovitre IV"
     ],
     "vragen": [
       [
         [
-          "Aan welke zee ligt de Nederlandse westkust?",
-          "Noordzee",
-          "Middellandse Zee",
-          "Zwarte Zee"
+          "Wie componeerde De vier jaargetijden?",
+          "Vivaldi",
+          "Mozart",
+          "Bach"
         ],
         [
-          "Wat is een eiland?",
-          "Land met water eromheen",
-          "Water met land eromheen",
-          "Een hoge bergtop"
+          "Welke componist heette Wolfgang Amadeus?",
+          "Mozart",
+          "Beethoven",
+          "Chopin"
         ],
         [
-          "Welk land grenst aan Nederland?",
-          "België",
-          "Spanje",
-          "Italië"
-        ],
-        [
-          "Welke stad is de hoofdstad van Frankrijk?",
-          "Parijs",
-          "Lyon",
-          "Nice"
+          "Welke componist heette Ludwig van …?",
+          "Beethoven",
+          "Bach",
+          "Vivaldi"
         ]
       ],
       [
         [
-          "Op welk werelddeel ligt Egypte?",
-          "Afrika",
-          "Europa",
-          "Zuid-Amerika"
+          "Wie schreef Für Elise?",
+          "Beethoven",
+          "Vivaldi",
+          "Debussy"
         ],
         [
-          "In welke provincie ligt Leeuwarden?",
-          "Friesland",
-          "Drenthe",
-          "Zeeland"
+          "Wie componeerde het ballet Het zwanenmeer?",
+          "Tsjaikovski",
+          "Bach",
+          "Haydn"
         ],
         [
-          "Welke rivier stroomt door Parijs?",
-          "Seine",
-          "Donau",
-          "Maas"
-        ],
-        [
-          "Wat laat de legenda van een kaart zien?",
-          "Wat de tekens betekenen",
-          "Wie er in een stad woont",
-          "Hoe laat de zon opkomt"
+          "Wie componeerde De toverfluit?",
+          "Mozart",
+          "Chopin",
+          "Brahms"
         ]
       ],
       [
         [
-          "Welke bergketen ligt tussen Frankrijk en Spanje?",
-          "Pyreneeën",
-          "Alpen",
-          "Karpaten"
+          "Wie schreef de Brandenburgse concerten?",
+          "Bach",
+          "Debussy",
+          "Ravel"
         ],
         [
-          "Welk Waddeneiland ligt het verst naar het westen van deze drie?",
-          "Texel",
-          "Ameland",
-          "Terschelling"
+          "Bij welke componist horen veel pianomazurka’s?",
+          "Chopin",
+          "Vivaldi",
+          "Berlioz"
         ],
         [
-          "In welk land ligt de stad Porto?",
-          "Portugal",
-          "Italië",
-          "Kroatië"
-        ],
-        [
-          "Welke oceaan ligt tussen Afrika en Zuid-Amerika?",
-          "Atlantische Oceaan",
-          "Stille Oceaan",
-          "Indische Oceaan"
+          "Wie componeerde de Boléro?",
+          "Ravel",
+          "Mozart",
+          "Bach"
         ]
       ],
       [
         [
-          "Welke zeestraat ligt tussen Spanje en Marokko?",
-          "Straat van Gibraltar",
-          "Straat van Dover",
-          "Bosporus"
+          "Wie schreef Le Carnaval des animaux?",
+          "Saint-Saëns",
+          "Brahms",
+          "Schubert"
         ],
         [
-          "In welke zee mondt de Donau uit?",
-          "Zwarte Zee",
-          "Oostzee",
-          "Adriatische Zee"
+          "Wie componeerde de opera Carmen?",
+          "Bizet",
+          "Verdi",
+          "Puccini"
         ],
         [
-          "Welke Europese hoofdstad ligt aan de Taag?",
-          "Lissabon",
-          "Madrid",
-          "Athene"
+          "Wie schreef de orkestsuite The Planets?",
+          "Holst",
+          "Elgar",
+          "Grieg"
         ],
         [
-          "Welke twee landen delen het Titicacameer?",
-          "Peru en Bolivia",
-          "Brazilië en Uruguay",
-          "Chili en Argentinië"
+          "Wie componeerde Clair de lune uit Suite bergamasque?",
+          "Debussy",
+          "Liszt",
+          "Schumann"
         ],
         [
-          "Welke denkbeeldige lijn scheidt het noordelijk en zuidelijk halfrond?",
-          "Evenaar",
-          "Nulmeridiaan",
-          "Poolcirkel"
-        ],
-        [
-          "Hoe heet het gebied waaruit water naar één rivier afstroomt?",
-          "Stroomgebied",
-          "Hoogvlakte",
-          "Landengte"
+          "Wie schreef het ballet Le Sacre du printemps?",
+          "Stravinsky",
+          "Ravel",
+          "Dvořák"
         ]
       ]
     ]
   },
-  "Flarefell Marsh": {
-    "thema": "Sport",
+  "IJsnaaldkom": {
+    "soort": "Veertienduizendijspeer",
+    "gebied": "IJsnaaldkom",
+    "wereld": 2,
+    "thuis": [
+      -0.03,
+      -0.32,
+      -0.95
+    ],
+    "thema": "Delen",
+    "portret": "atlas/Veertienduizendijspeer",
     "namen": [
-      "Gyralune I",
-      "Gyralune II",
-      "Gyralune III",
-      "Gyralune IV"
+      "Veertienduizendijspeer I",
+      "Veertienduizendijspeer II",
+      "Veertienduizendijspeer III",
+      "Veertienduizendijspeer IV"
     ],
-    "portret": "emberflame/Gyralune",
-    "vragen": [
+    "bewerking": "÷",
+    "grenzen": [
       [
-        [
-          "Waarmee sla je een tennisbal?",
-          "Racket",
-          "Knuppel",
-          "Hockeystick"
-        ],
-        [
-          "Op welke ondergrond rijden schaatsers?",
-          "IJs",
-          "Zand",
-          "Gras"
-        ],
-        [
-          "Welke speler mag in het eigen strafschopgebied de bal pakken?",
-          "Keeper",
-          "Spits",
-          "Rechtsback"
-        ]
+        3,
+        4
       ],
       [
-        [
-          "Bij welke stad hoort Ajax?",
-          "Amsterdam",
-          "Rotterdam",
-          "Eindhoven"
-        ],
-        [
-          "Welke kleur heeft een gewone tennisbal meestal?",
-          "Geel",
-          "Blauw",
-          "Zwart"
-        ],
-        [
-          "Hoeveel ijzers zitten er onder één norenschaats?",
-          "Eén",
-          "Twee",
-          "Vier"
-        ]
+        5,
+        6
       ],
       [
-        [
-          "Hoe heet nul bij tennis?",
-          "Love",
-          "Let",
-          "Ace"
-        ],
-        [
-          "Welke club speelt thuis in De Kuip?",
-          "Feyenoord",
-          "PSV",
-          "FC Utrecht"
-        ],
-        [
-          "Hoe lang is een ronde op een standaard langebaan?",
-          "400 meter",
-          "200 meter",
-          "800 meter"
-        ]
+        9,
+        9
       ],
       [
-        [
-          "Hoeveel punten heb je bij tennis na deuce achter elkaar nodig om de game te winnen?",
-          "Twee",
-          "Drie",
-          "Vier"
-        ],
-        [
-          "Welke stad is start en finish van de Elfstedentocht?",
-          "Leeuwarden",
-          "Sneek",
-          "Dokkum"
-        ],
-        [
-          "Bij welke club hoort het Philips Stadion?",
-          "PSV",
-          "Ajax",
-          "AZ"
-        ],
-        [
-          "Hoe heet een geldige tennisservice die de ontvanger niet raakt?",
-          "Ace",
-          "Volley",
-          "Lob"
-        ],
-        [
-          "Welke afstand heet bij het langebaanschaatsen de sprint van één en een kwart ronde?",
-          "500 meter",
-          "1000 meter",
-          "1500 meter"
-        ]
+        12,
+        12
       ]
-    ],
-    "soort": "Gyralune",
-    "bewaar_ids": [
-      "Mosmaat",
-      "Lotuslicht",
-      "Dauwspook",
-      "Schemerfee"
     ]
   }
 }

@@ -8,23 +8,19 @@ static func deck(species: String, level: int, total: int) -> Array:
 	var cards := []
 	if entry.has("grenzen"):
 		var limits: Array = entry.grenzen[level-1]
-		var inverse_first := randi()%2
+		var op: String = entry.bewerking
+		var low := 2 if op in ["×","÷"] else 1
 		while cards.size()<total:
-			var inverse := (cards.size()+inverse_first)%2==1
-			var a: int
-			var b: int
-			var answer: int
-			var question: String
-			if species=="CycloVolt":
-				a = randi_range(2,int(limits[0]))
-				b = randi_range(2,int(limits[1]))
-				answer = a if inverse else a*b
-				question = ("%d ÷ %d = ?" % [a*b,b]) if inverse else ("%d × %d = ?" % [a,b])
-			else:
-				a = randi_range(1,int(limits[0]))
-				b = randi_range(1,int(limits[1]))
-				answer = a if inverse else a+b
-				question = ("%d − %d = ?" % [a+b,b]) if inverse else ("%d + %d = ?" % [a,b])
+			var a := randi_range(low,int(limits[0]))
+			var b := randi_range(low,int(limits[1]))
+			var left := a
+			var answer := a
+			match op:
+				"+": answer = a+b
+				"−": left = a+b
+				"×": answer = a*b
+				"÷": left = a*b
+			var question := "%d %s %d = ?" % [left,op,b]
 			if cards.any(func(card): return card.q==question):
 				continue
 			cards.append({"q":question,"som":[a,b,question.split(" ")[1]],"choices":[str(answer),str(answer+randi_range(1,4)),str(answer-randi_range(1,mini(4,answer)))]})

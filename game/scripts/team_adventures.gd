@@ -105,7 +105,7 @@ func make_bird(at: Vector3, color: String) -> Node3D:
 	S.tube(bird,Vector3(0,0.45,0.27),Vector3(0,0.44,0.46),0.077,0.007,"edb153",5)
 	return bird
 
-func tone(hz: float, drum: bool) -> AudioStreamWAV:
+static func tone(hz: float, drum: bool) -> AudioStreamWAV:
 	var wav := AudioStreamWAV.new()
 	wav.mix_rate = 22050
 	wav.format = AudioStreamWAV.FORMAT_16_BITS

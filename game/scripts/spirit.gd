@@ -11,8 +11,11 @@ var palette := 0
 var nickname := ""
 var save_id := ""
 
+func card_name() -> String:
+	return nickname.trim_suffix(" " + ["I", "II", "III", "IV"][level - 1]) + (" ★" if shiny else "")
+
 func encounter_name() -> String:
-	return species.shiny_name+" ★" if shiny else species.display_name
+	return species.short_name(species.shiny_name)+" ★" if shiny else species.short_name(species.display_name)
 var clock := 0.0
 var marker: Node3D
 var follow_slot := Vector2.ZERO

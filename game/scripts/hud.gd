@@ -87,6 +87,8 @@ func _draw() -> void:
 			var name_text: String = target.encounter_name()+" · Niveau "+str(target.level)
 			var habitat: String = target.species.habitat
 			var width := maxf(bold.get_string_size(name_text, HORIZONTAL_ALIGNMENT_LEFT,-1,16).x,regular.get_string_size(habitat,HORIZONTAL_ALIGNMENT_LEFT,-1,12).x)+26
+			p.x = clampf(p.x,width/2+8,size.x-width/2-8)
+			p.y = clampf(p.y,47,size.y-18)
 			panel(Rect2(p.x-width/2,p.y-39,width,44),TEAL,16)
 			draw_string(bold,p+Vector2(-width/2,-20),name_text,HORIZONTAL_ALIGNMENT_CENTER,width,16,CREAM)
 			draw_string(regular,p+Vector2(-width/2,-4),habitat,HORIZONTAL_ALIGNMENT_CENTER,width,12,GOLD)
@@ -98,14 +100,15 @@ func _draw() -> void:
 		words(cottage_text,Vector2(x+26,size.y-47),18,CREAM,true)
 	elif target or at_cottage or at_peak or wonder_action!="":
 		var label: String = "Slaap lekker" if at_cottage else ("Kijk in de kijker" if at_peak else (wonder_action if wonder_action!="" else "Praat met "+target.nickname))
-		var w := 240.0 if pad else 270.0
+		var label_offset := 54 if pad else 83
+		var w := maxf(240 if pad else 270,label_offset+bold.get_string_size(label,HORIZONTAL_ALIGNMENT_LEFT,-1,17).x+22)
 		var x := (size.x-w)*0.5
 		var y := size.y-80
 		panel(Rect2(x,y,w,52),TEAL,26)
 		panel(Rect2(x+9,y+9,34 if pad else 60,34),GOLD,17,false)
 		var binding := ("SR" if single_left else "A") if pad else "Spatie"
 		words(binding,Vector2(x+(15 if pad and single_left else 20),y+32),15,INK,true)
-		words(label,Vector2(x+(54 if pad else 83),y+33),17,CREAM,true)
+		words(label,Vector2(x+label_offset,y+33),17,CREAM,true)
 	if new_friend and celebration>=0 and celebration<2.8:
 		var p := camera.unproject_position(new_friend.global_position+Vector3.UP*2.1)
 		for i in 5:

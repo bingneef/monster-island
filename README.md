@@ -4,18 +4,38 @@ Loop naar een monster en praat ermee. Kies een antwoord met de stick of met W en
 
 | Monster | Gebied | Vriendenproef | Schat |
 | --- | --- | --- | --- |
-| Flamelingo | Vuurweide | Plus en min | Telraam |
+| Flamelingo | Vuurweide | Optellen | Telraam |
 | AquaPouch | Watervalplas | Dieren | Parelschelp |
 | BlazeGlyph | Lavakloof | Ruimte | Ringplaneet |
-| CycloVolt | Zonnekaap | Keer en deel | Gouden dobbelsteen |
+| CycloVolt | Zonnekaap | Muziekinstrumenten | Gouden dobbelsteen |
 | SpiralButterfly | Vlindertuin | Vlaggen | Reisvlag |
 
-Elk gebied heeft vier bewoners. Niveau 1 begint eenvoudig. Bij niveau 4 ontmoet je een glinsterend monster. Voor een gewone vriend beantwoord je drie vragen goed, voor een glinsterende vijf. In het [vragenboek voor ouders](Vragenboek.html) staan de vragen, antwoorden en rekenregels per bewoner. Het spel leest de [vragenbank](game/data/vragen.json) bij het opstarten. Na wijzigingen maak je het boek opnieuw met `python3 tools/vragenboek.py`.
+Elke wereld heeft acht soorten en 32 bewoners. De [Monsteratlas](Monsteratlas.html) bevat alle gebieden, onderwerpen en vragen. Elk gebied heeft vier bewoners. Niveau 1 begint eenvoudig. Bij niveau 4 ontmoet je een glinsterend monster. Voor een gewone vriend beantwoord je drie vragen goed, voor een glinsterende vijf. In het [vragenboek voor ouders](Vragenboek.html) staan de vragen, antwoorden en rekenregels per bewoner. Het spel leest de [vragenbank](game/data/vragen.json) bij het opstarten. Na wijzigingen maak je het boek opnieuw met `python3 tools/vragenboek.py`.
+
+In de Kristalgrot van Ignis Grotto kun je met Voltarium de Echokristallen spelen. Kies een niveau en speel elke melodie na met de richtingen of door de kristallen aan te klikken. Elk niveau begint met één toon en voegt er steeds één toe, tot vijf, zes, zeven of acht tonen. Na een fout hoor je dezelfde reeks opnieuw. Speel alle vier de niveaus uit om bij terugkomst de melodie van de glinsterende Voltarium te horen.
+
+## Naar de maan
+
+Vaar vanaf Vareneiland naar Emberflame Island. Zoek de raket op de kaart van Emberflame. Druk bij het lanceerplatform op Spatie om op te stijgen. Op de maan kun je helemaal rondlopen en met Shift springen, ook aan de onderkant. Dezelfde raket brengt je terug.
+
+| Maangebied | Bewoner | Vragen |
+| --- | --- | --- |
+| IJskom | AetherWeave | Water |
+| Sporenvallei | Flarelotus | Evolutie |
+| Vleugelkam | AeroCoreWing | Aerodynamica |
+| Atoomkloof | InfernoSpiral | Elementen en moleculen |
+| Zonnekrater | SolarVortexSwirl | Energie en rekenen |
+
+De gouden stip op de maankaart wijst naar de Prismagrot. Kun jij de geheime kleurcode binnen acht beurten kraken? De vier grotbewoners gebruiken achtereenvolgens vijf, zes, zeven en acht kleuren. Een kleur kan meer dan één keer voorkomen. Met links en rechts kies je een plek, met omhoog en omlaag verander je de kleur. Druk op Spatie om je gok te controleren. Je kunt ook de plekken en kleuren aanklikken.
+
+Op de maankaart staan drie witte stippen voor opgraafplekken. Graaf daar de schedel, ribben en staart op. Met alle drie verschijnt het skelet in de Prismagrot. Elke vondst wordt bewaard.
+
+Op Vareneiland wonen ook Appelavine (aftrekken), Nidareon (Disneyfilms) en Tijgersport (spelling). Op Emberflame ontmoet je Magnetrekor (vermenigvuldigen), Sonnekrater (getallenreeksen) en Psychogator (beroemde Nederlanders). Op de maan wachten Aeriovitre (klassieke componisten) en IJspeer (delen).
 
 ## Build
 
 ```
-godot --headless --path game --export-release Web ../docs/index.html
+./tools/build-web.sh
 ```
 
 ## Spelen
@@ -37,7 +57,7 @@ Blader in het boek naar een gebied en kies een vriend die mee mag. Je kunt vijf 
 
 Zoek op de kaart de vijf ontdekplekjes. Probeer iets uit voor een stempel. Bij vijf stempels hangt er een gouden kompas bij het huisje. Volg de keitjes naar de Sterrenheuvel. Met de kijker kun je acht planeten zien. Met de springknop of een klik op **Sterren tekenen** open je het sterrenboek. Verbind de sterren op volgorde voor de Steelpan, Cassiopeia en een eigen ruimteraket. Je tekeningen worden automatisch bewaard. Heb je alle vijf de schatten, kijk dan nog eens naar de hemel.
 
-Zijn alle vier de bewoners van een gebied je vriend? Dan krijgt je huisje een vaantje met hun portret. Met alle twintig vrienden is het feest bij het huisje.
+Zijn alle vier de bewoners van een gebied je vriend? Dan krijgt je huisje een vaantje met hun portret. Met alle 32 vrienden is het feest bij het huisje.
 
 Op het Schildpadstrand liggen drie gespikkelde eitjes. Kijk wie eruit komt en loop samen langs de sporen naar zee.
 
@@ -49,7 +69,7 @@ In het **Echobos**, tussen het huisje en de Vlindertuin, speel je een bel en zwe
 
 Volg de oostkust van Vareneiland naar de houten steiger. Aan het eind stap je met de praatknop op de veerboot. Je team vaart mee. Op de eilandkaart staat de terugreis aangegeven. Vanaf de steiger zie je de twee vulkanen aan de overkant.
 
-Emberflame heeft vijf soorten: Sylvendra in Emberwood Forest, Voltaris op Fire Ridge, Voltarium in Ignis Grotto, Aurelon aan Sunflame Shores en Gyralune in Flarefell Marsh. Elk gebied heeft één bewoner per niveau. Alleen niveau 4 is shiny. In Emberwood Forest krijg je vragen over eten, op Fire Ridge ontdek je hoe vulkanen werken, in Ignis Grotto verken je de Nederlandse geschiedenis, aan Sunflame Shores oefen je aardrijkskunde en in Flarefell Marsh speel je een sportquiz. In het eilandboek zie je de bewoners en ontdekkingen van je huidige eiland. Open de kaart met Shift en kies de knop onderaan (of druk op de praatknop) om met je team naar de andere aanlegsteiger te reizen. De teller bovenin telt de vrienden van het eiland waar je loopt.
+Emberflame heeft acht soorten, waaronder Sylvendra in Emberwood Forest, Voltaris op Fire Ridge, Voltarium in Ignis Grotto, Aurelon aan Sunflame Shores en Gyralune in Flarefell Marsh. Elk gebied heeft één bewoner per niveau. Alleen niveau 4 is shiny. In Emberwood Forest krijg je vragen over eten, op Fire Ridge ontdek je hoe vulkanen werken, in Ignis Grotto verken je de Nederlandse geschiedenis, aan Sunflame Shores oefen je aardrijkskunde en in Flarefell Marsh speel je een sportquiz. In het eilandboek zie je de bewoners en ontdekkingen van je huidige eiland. Open de kaart met Shift en kies de knop onderaan (of druk op de praatknop) om met je team naar de andere aanlegsteiger te reizen. De teller bovenin telt de vrienden van het eiland waar je loopt.
 
 Een nieuw spel in de editor begint aan de steiger op Emberflame. Een nieuw spel in de geëxporteerde versie begint op Vareneiland. Na het laden van een bewaard spel begin je op het laatst bezochte eiland. Om tijdens de ontwikkeling direct met je bestaande team op Emberflame te beginnen, gebruik je `godot --path game -- --emberflame`.
 
@@ -58,13 +78,13 @@ Een nieuw spel in de editor begint aan de steiger op Emberflame. Een nieuw spel 
 Installeer via **Editor → Manage Export Templates** de exportsjablonen die precies bij je Godot-versie passen. Het Web-profiel gebruikt WebGL 2 en WebAssembly zonder extra threads. Voer in de hoofdmap uit:
 
 ```sh
-mkdir -p build/web
-godot --headless --editor --path game --import
-godot --headless --path game --export-release Web ../build/web/index.html
-python3 -m http.server 8765 --bind 127.0.0.1 --directory build/web
+./tools/build-web.sh
+python3 -m http.server 8765 --bind 127.0.0.1 --directory docs
 ```
 
-Open [het spel](http://127.0.0.1:8765/). Druk bij een controller na het laden eerst op een knop. Om het spel te delen zet je de hele inhoud van `build/web/` op een statische HTTPS-website die wasm-bestanden serveert als `application/wasm`.
+Met **Spel vernieuwen** haal je de pagina en de spelbestanden opnieuw op. Je bewaarde spel blijft beschikbaar.
+
+Open [het spel](http://127.0.0.1:8765/). Druk bij een controller na het laden eerst op een knop. Om het spel te delen zet je de hele inhoud van `docs/` op een statische HTTPS-website die wasm-bestanden serveert als `application/wasm`.
 
 ## Testen
 

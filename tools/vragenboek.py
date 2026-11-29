@@ -41,14 +41,14 @@ for monster, entry in bank.items():
                 pages.append(f'<span class="tile"><i class="flag" style="background:{fill}"></i>{country}</span>')
         else:
             top_a, top_b = entry["grenzen"][level]
-            multiply = source == 'CycloVolt'
-            low = 2 if multiply else 1
-            forward, back = ('×','÷') if multiply else ('+','−')
+            op = entry['bewerking']
+            low = 2 if op in ('×','÷') else 1
             def pair(a,b):
-                result = a*b if multiply else a+b
-                return f'{a} {forward} {b} = {result}', f'{result} {back} {b} = {a}'
+                left = {'+': a, '−': a+b, '×': a, '÷': a*b}[op]
+                answer = {'+': a+b, '−': a, '×': a*b, '÷': a}[op]
+                return [f'{left} {op} {b} = {answer}']
             examples = [*pair(low,low),*pair(top_a,top_b)]
-            pages.append(f'<p>Het spel kiest het eerste getal van {low} tot {top_a} en het tweede van {low} tot {top_b}. De twee bewerkingen wisselen elkaar af. {"Elke deelsom komt uit op een heel getal." if multiply else "Bij aftrekken blijft het antwoord positief."}</p>')
+            pages.append(f'<p>{entry["thema"]}. Het spel kiest telkens een nieuwe som uit de lijst hieronder.</p>')
             pages.append('<p class="samples">'+' &nbsp; · &nbsp; '.join(examples)+'</p><details><summary>Bekijk alle mogelijke sommen met antwoorden</summary><div class="all">')
             for a in range(low,top_a+1):
                 pages.append('<p>'+''.join(f'<span class="sum">{x}</span>' for b in range(low,top_b+1) for x in pair(a,b))+'</p>')

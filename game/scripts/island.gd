@@ -2,7 +2,11 @@ extends Node3D
 const S = preload("res://scripts/shapes.gd")
 const Terrain = preload("res://scripts/landscape.gd")
 const Ember = preload("res://scripts/emberflame.gd")
+const Moon = preload("res://scripts/moon.gd")
+var moon := Moon.new()
+var launching := false
 var ember := Ember.new()
+var fern_pages := SPECIES.duplicate()
 var island_id := 0
 var start_on_ember := OS.has_feature("editor")
 const Explorer = preload("res://scripts/explorer.gd")
@@ -17,6 +21,11 @@ const SPECIES = [
 ]
 var sky_book := preload("res://scripts/sky_book.gd").new()
 var quiz := preload("res://scripts/quiz.gd").new()
+var echo_game := preload("res://scripts/echo_crystals.gd").new()
+var grotto_voice := AudioStreamPlayer3D.new()
+var near_grotto := false
+var grotto_tune: Tween
+var mastermind := preload("res://scripts/mastermind.gd").new()
 var teamwork := preload("res://scripts/team_adventures.gd").new()
 var outings := preload("res://scripts/trail_adventures.gd").new()
 var beach := preload("res://scripts/turtle_beach.gd").new()
@@ -59,7 +68,6 @@ func _ready() -> void:
 	land.create_regions(SPECIES)
 	add_child(finds)
 	finds.build(SPECIES)
-	finds.decorate_porch(SPECIES)
 	land.blockers.append(Vector3(finds.PEAK.x,finds.PEAK.z,0.62))
 	add_child(wonders)
 	wonders.build(land)
@@ -72,6 +80,9 @@ func _ready() -> void:
 	teamwork.milestone.connect(save_teamwork)
 	beach.reached_water.connect(turtles_swim)
 	ember.build(land)
+	add_child(moon)
+	moon.build(land)
+	land.blockers.append(Vector3(Moon.PAD.x,Moon.PAD.z,0.9))
 	build_navigation(0)
 	add_child(player)
 	player.position = Vector3(-0.6,0,4.7)
@@ -87,6 +98,14 @@ func _ready() -> void:
 		var kind: Resource = ember_kinds[i]
 		var entry: Dictionary = quiz.Book.bank[kind.habitat]
 		spawn_resident(kind,entry.namen[i%4],i%4,-1,kind.home,entry.bewaar_ids[i%4])
+	var moon_kinds := moon.residents()
+	for i in moon_kinds.size():
+		var kind: Resource = moon_kinds[i]
+		var cave_resident: bool = kind.habitat==Moon.Cave.HABITAT
+		var nickname: String = Moon.Cave.NAMES[i%4] if cave_resident else quiz.Book.bank[kind.habitat].namen[i%4]
+		spawn_resident(kind,nickname,i%4,-1,kind.home,"prismagrot-%d" % (1+i%4) if cave_resident else "")
+	spawn_atlas_groups()
+	finds.decorate_porch(fern_pages)
 	cam.fov = 55
 	cam.near = 0.12
 	add_child(cam)
@@ -97,6 +116,14 @@ func _ready() -> void:
 	layer.add_child(hud)
 	layer.add_child(guidebook)
 	layer.add_child(quiz)
+	layer.add_child(echo_game)
+	echo_game.closed.connect(close_echo)
+	echo_game.won.connect(save_echo)
+	add_child(grotto_voice)
+	grotto_voice.position = Ember.CENTER+Ember.SITES[1]+Vector3.UP*4
+	layer.add_child(mastermind)
+	mastermind.closed.connect(close_quiz)
+	mastermind.finished.connect(finish_quiz)
 	layer.add_child(sky_book)
 	sky_book.closed.connect(close_sky)
 	sky_book.chart_found.connect(save_chart)
@@ -104,9 +131,10 @@ func _ready() -> void:
 	quiz.finished.connect(finish_quiz)
 	guidebook.treasures = finds.found
 	guidebook.stamps = wonders.stamps
-	guidebook.setup(SPECIES,creatures)
+	guidebook.setup(fern_pages,creatures)
 	guidebook.travel_requested.connect(travel_from_map)
 	guidebook.discoveries = ember.discovered
+	guidebook.lunar_bones = moon.fossils.found
 	guidebook.toggle_requested.connect(toggle_follow)
 	guidebook.close_requested.connect(toggle_book)
 	guidebook.practice_requested.connect(practice_with)
@@ -121,10 +149,41 @@ func _ready() -> void:
 		hud.cottage_message("Welkom op Emberflame Island!")
 	refresh_island()
 
+func spawn_atlas_groups() -> void:
+	const Art = preload("res://creatures/models/atlas_resident.gd")
+	const Kind = preload("res://scripts/species.gd")
+	for entry: Dictionary in quiz.Book.bank.values():
+		if not entry.has("thuis"):
+			continue
+		var world := int(entry.wereld)
+		var xyz: Array = entry.thuis
+		var center := Vector3(xyz[0],xyz[1],xyz[2])
+		for rank in 4:
+			var kind := Kind.new()
+			kind.display_name = entry.soort
+			kind.shiny_name = entry.soort
+			kind.question_group = entry.gebied
+			kind.habitat = entry.gebied
+			kind.theme = entry.thema
+			kind.model = Art
+			kind.cloak = PackedStringArray(Art.PAINT[entry.soort][int(rank==3)])
+			kind.portrait = load("res://creatures/portraits/%s%s.png" % [entry.portret,"_shiny" if rank==3 else ""])
+			var offset: Vector3 = Ember.OFFSETS[rank]
+			if world==2:
+				var axis := center.normalized()
+				var frame := Moon.frame(axis,Vector3.FORWARD)
+				kind.home = Moon.surface((axis+(frame.x*offset.x+frame.z*offset.z)/Moon.RADIUS).normalized())
+			else:
+				kind.home = center+offset+(Ember.CENTER if world==1 else Vector3.ZERO)
+			if rank==0:
+				var pages: Array = [fern_pages,ember.pages,moon.pages][world]
+				pages.append(kind)
+			spawn_resident(kind,entry.namen[rank],rank,-1,kind.home)
+
 func spawn_resident(kind: Resource, nickname: String, rank: int, palette: int, home: Vector3, saved_id := "") -> void:
 	var c := Creature.instantiate()
 	c.species = kind
-	c.nickname = nickname
+	c.nickname = kind.short_name(nickname)
 	c.save_id = nickname if saved_id.is_empty() else saved_id
 	c.name = nickname
 	c.level = rank+1
@@ -135,13 +194,18 @@ func spawn_resident(kind: Resource, nickname: String, rank: int, palette: int, h
 	add_child(c)
 	creatures.append(c)
 
+func home_world(c: Node3D) -> int:
+	if c.home.y>Moon.CENTER.y-100:
+		return 2
+	return int(Ember.on_ember(c.home))
+
 func refresh_island() -> void:
 	ember.details.visible = island_id==1
 	hud.total = 0
 	hud.friends = 0
 	for c in creatures:
-		var local := Ember.on_ember(c.home)==(island_id==1)
-		c.visible = local or c.following
+		var local := home_world(c)==island_id
+		c.visible = c.following or (local and (island_id!=2 or (c.species.habitat==Moon.Cave.HABITAT)==moon.cave.visible))
 		if local:
 			hud.total += 1
 			hud.friends += int(c.friend)
@@ -155,13 +219,18 @@ func build_navigation(destination: int) -> void:
 		for z in range(grid.region.position.y,grid.region.end.y):
 			grid.set_point_solid(Vector2i(x,z),not land.accessible(Vector3(x*0.5,0,z*0.5),0.15))
 
-func disembark(port: int) -> void:
+func disembark(port: int, at_launchpad := false) -> void:
+	moon.cave.hide()
+	moon.hide()
+	cam.environment = null
+	cam.far = 4000
+	player.basis = Basis.IDENTITY
 	var destination: int = Ember.PORT_ISLAND[port]
 	if destination!=island_id:
 		build_navigation(destination)
 	island_id = destination
 	var inward: Vector3 = Ember.INWARD[port]
-	player.position = Ember.PORTS[port]+inward*(17 if port==0 else 11)
+	player.position = Moon.PAD+Vector3.BACK*3 if at_launchpad else Ember.PORTS[port]+inward*(17 if port==0 else 11)
 	yaw = -atan2(inward.x,-inward.z)
 	player.rotation.y = atan2(inward.x,inward.z)
 	walk_heading = inward
@@ -171,13 +240,14 @@ func disembark(port: int) -> void:
 	trail.assign([player.position])
 	for c in creatures:
 		if c.following:
+			c.basis = Basis.IDENTITY
 			c.position = trailing_spot(player.position,c.follow_slot)
 			c.velocity = Vector3.ZERO
 			c.follow_speed = 0
 	camera_focus = player.position+Vector3.UP*1.35
 	move_camera(1)
 	guidebook.island_id = destination
-	guidebook.species = SPECIES if destination==0 else ember.pages
+	guidebook.species = fern_pages if destination==0 else ember.pages
 	guidebook.page = 0
 	guidebook.row = 0
 	refresh_island()
@@ -240,7 +310,7 @@ func _unhandled_input(event: InputEvent) -> void:
 		hud.single_left = pads.single_left.get(event.device,false)
 	elif event is InputEventKey or event is InputEventMouseButton:
 		hud.pad = false
-	if quiz.visible or sky_book.visible:
+	if echo_game.visible or quiz.visible or mastermind.visible or sky_book.visible:
 		return
 	if guidebook.visible:
 		if event is InputEventKey and event.keycode==KEY_ESCAPE and event.pressed:
@@ -258,8 +328,16 @@ func _unhandled_input(event: InputEvent) -> void:
 		pitch = clampf(pitch+event.relative.y*0.003,0.07,0.95)
 
 func _physics_process(dt: float) -> void:
+	if launching:
+		return
 	if sky_book.visible:
 		sky_book.navigate()
+		return
+	if echo_game.visible:
+		echo_game.navigate(dt)
+		return
+	if mastermind.visible:
+		mastermind.navigate()
 		return
 	if quiz.visible:
 		quiz.navigate()
@@ -276,6 +354,9 @@ func _physics_process(dt: float) -> void:
 	yaw -= pan.x*dt*2.2
 	pitch = clampf(pitch+pan.y*dt*1.5,0.07,0.95)
 	var stick := Input.get_vector("west","east","north","south")
+	if island_id==2:
+		step_moon(dt,stick,chord_jump)
+		return
 	var direction := Vector3(stick.x,0,stick.y).rotated(Vector3.UP,yaw)
 	var last_foot := Vector3(player.position.x,0,player.position.z)
 	var running := Input.is_action_pressed("run")
@@ -325,6 +406,9 @@ func _physics_process(dt: float) -> void:
 			if foot.distance_to(Ember.CENTER+Ember.HOMES[i])<13:
 				hud.place = Ember.REGIONS[i]
 				break
+	for kind: Resource in (fern_pages if island_id==0 else ember.pages).slice(5):
+		if foot.distance_to(kind.home)<9:
+			hud.place = kind.habitat
 	var spots := following_spots(foot)
 	hud.target = null
 	var nearest := 3.85
@@ -394,20 +478,38 @@ func _physics_process(dt: float) -> void:
 		ember.animate_sites(t)
 	if site>=0:
 		hud.target = null
-		hud.wonder_action = Ember.SITE_ACTIONS[site]
+		hud.wonder_action = "Speel de echo" if site==1 else Ember.SITE_ACTIONS[site]
 	if port>=0:
 		hud.target = null
 		hud.wonder_action = "Vaar naar "+Ember.ISLAND_NAMES[Ember.PORT_ISLAND[Ember.CONNECTION[port]]]
+	var in_grotto := island_id==1 and foot.distance_to(Ember.CENTER+Ember.SITES[1])<10
+	if in_grotto and not near_grotto and echo_game.completed.size()==4:
+		play_grotto_finale()
+	near_grotto = in_grotto
+	var at_rocket := island_id==1 and foot.distance_to(Moon.PAD)<4
+	if at_rocket:
+		hud.target = null
+		hud.wonder_action = "Vlieg naar de maan"
 	if not chord_jump and Input.is_action_just_pressed("offer"):
-		if port>=0:
+		if at_rocket:
+			launch_rocket()
+		elif port>=0:
 			sail_to(Ember.CONNECTION[port])
 		elif site>=0:
 			var fresh: bool = Ember.SITE_NAMES[site] not in ember.discovered
 			ember.explore(site)
-			if site in [0,1]:
+			if site==0:
 				wonders.play_melody(foot+Vector3.UP*(ground+1),1.26 if site==1 else 0.84)
 			var message: String = ("Ontdekt! " if fresh else "")+Ember.SITE_NAMES[site]
 			hud.cottage_message(message if not fresh or save_progress() else "Opslaan lukt niet.")
+			if site==1:
+				if grotto_tune:
+					grotto_tune.kill()
+				grotto_voice.stop()
+				previous_mouse_mode = Input.mouse_mode
+				Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+				hud.hide()
+				echo_game.open(hud.pad)
 		elif hud.at_cottage:
 			save_at_cottage()
 		elif hud.at_peak:
@@ -431,12 +533,189 @@ func _physics_process(dt: float) -> void:
 					message = "Vijf stempels! Je kompas hangt bij het huisje."
 				hud.cottage_message(message if save_progress() else "Opslaan lukt niet. Probeer het bij het huisje.")
 		elif hud.target:
-			previous_mouse_mode = Input.mouse_mode
-			Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
-			hud.hide()
-			quiz.begin(hud.target,hud.pad,hud.single_left)
+			meet_target()
 	move_camera(dt)
 	land.animate(t)
+
+func close_echo() -> void:
+	hud.show()
+	Input.mouse_mode = previous_mouse_mode
+
+func save_echo() -> void:
+	if not save_progress():
+		hud.cottage_message("Opslaan lukt niet.")
+
+func play_grotto_finale() -> void:
+	if grotto_tune:
+		grotto_tune.kill()
+	grotto_tune = create_tween()
+	for note in echo_game.finale:
+		grotto_tune.tween_callback(play_grotto_note.bind(int(note)))
+		grotto_tune.tween_interval(0.54)
+
+func play_grotto_note(note: int) -> void:
+	grotto_voice.stream = echo_game.tones[note]
+	grotto_voice.play()
+
+func meet_target() -> void:
+	previous_mouse_mode = Input.mouse_mode
+	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+	hud.hide()
+	start_challenge(hud.target)
+
+func launch_rocket() -> void:
+	launching = true
+	var returning := island_id==2
+	var ship := moon.shuttle if returning else moon.earth_shuttle
+	hud.cottage_message("De raket stijgt op!")
+	player.hide()
+	ship.get_node("Uitlaat").show()
+	var flight := create_tween()
+	flight.tween_property(ship,"position:y",14.0,1.1).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
+	await flight.finished
+	ship.get_node("Uitlaat").hide()
+	ship.position.y = 0
+	player.show()
+	if returning:
+		disembark(1,true)
+	else:
+		land_on_moon()
+	launching = false
+	hud.cottage_message(("Welkom op Emberflame Island!" if returning else "Welkom op de maan!") if save_progress() else "Opslaan lukt niet.")
+
+func land_on_moon() -> void:
+	island_id = 2
+	moon.show()
+	yaw = 0
+	pitch = 0.20
+	moon.land_player(player)
+	for c in creatures:
+		if c.following:
+			c.position = moon.follower_spot(c.follow_slot)
+	cam.environment = moon.sky
+	cam.far = 350
+	moon.camera_view(cam,player,pitch,0)
+	guidebook.island_id = 2
+	guidebook.species = moon.pages
+	guidebook.page = 0
+	guidebook.row = 0
+	hud.target = null
+	hud.at_cottage = false
+	hud.at_peak = false
+	hud.wonder_action = ""
+	refresh_island()
+
+func step_moon(dt: float, stick: Vector2, chord_jump: bool) -> void:
+	var speed := RUN_SPEED if Input.is_action_pressed("run") else WALK_SPEED
+	if moon.cave.visible:
+		step_cave(dt,stick,chord_jump,speed)
+		return
+	for rotor in moon.rotors:
+		rotor.rotate_y(dt*0.8)
+	moon.walk(player,stick,yaw,speed,chord_jump or Input.is_action_just_pressed("hop"),dt)
+	moon.camera_view(cam,player,pitch,dt)
+	hud.place = "Maanhoogland"
+	hud.target = null
+	var nearest := 3.85
+	for i in Moon.REGIONS.size():
+		if moon.up.dot(Moon.HOMES[i].normalized())>0.93:
+			hud.place = Moon.REGIONS[i]
+	for kind: Resource in moon.pages.slice(6):
+		if player.position.distance_to(kind.home)<9:
+			hud.place = kind.habitat
+	for c in creatures:
+		if not c.visible:
+			continue
+		moon.tick_resident(c,dt)
+		var distance := player.position.distance_to(c.position)
+		if not c.friend and distance<nearest:
+			nearest = distance
+			hud.target = c
+	var at_ship := moon.up.distance_to(Vector3.UP)*Moon.RADIUS<4.8
+	hud.wonder_action = "Terug met de raket" if at_ship else ""
+	var at_cave := moon.up.distance_to(Moon.Cave.ENTRANCE.normalized())*Moon.RADIUS<4.2
+	if at_cave:
+		hud.wonder_action = "Betreed de Prismagrot"
+	var fossil := moon.fossils.nearby(player.position)
+	if fossil>=0:
+		hud.wonder_action = "Graaf op: "+Moon.Fossils.NAMES[fossil].to_lower()
+	if at_ship or at_cave or fossil>=0:
+		hud.target = null
+	if not chord_jump and Input.is_action_just_pressed("offer"):
+		if at_cave:
+			set_cave(true)
+		elif fossil>=0:
+			moon.fossils.collect(fossil)
+			var message := "%s gevonden · %d/3 fossielen" % [Moon.Fossils.NAMES[fossil],moon.fossils.found.size()]
+			if moon.fossils.skeleton.visible:
+				message = "Alle fossielen gevonden! Bekijk het skelet in de Prismagrot."
+			hud.cottage_message(message if save_progress() else "Fossiel gevonden. Opslaan lukt niet.")
+		elif at_ship:
+			launch_rocket()
+		elif hud.target:
+			meet_target()
+
+func cave_follow_spot(c: Node3D) -> Vector3:
+	var offset := Vector3(c.follow_slot.x,0,-c.follow_slot.y).rotated(Vector3.UP,player.rotation.y)
+	var at := moon.cave.to_local(player.position)+offset
+	var foot := Vector2(at.x,at.z).limit_length(15.4)
+	return moon.cave.to_global(Vector3(foot.x,0,foot.y))
+
+func set_cave(inside: bool) -> void:
+	moon.cave.visible = inside
+	yaw = 0
+	moon.previous_yaw = 0
+	pitch = 0.23
+	if inside:
+		moon.cave.jump_height = 0
+		moon.cave.rise = 0
+		player.basis = Basis.IDENTITY.rotated(Vector3.UP,PI)
+		player.position = moon.cave.to_global(Moon.Cave.ENTRY)
+		moon.cave.camera_view(cam,player,yaw,pitch)
+	else:
+		moon.up = Moon.Cave.ENTRANCE.normalized()
+		moon.north = Vector3.FORWARD.slide(moon.up).normalized()
+		moon.up = (moon.up-moon.north*0.10).normalized()
+		moon.north = moon.north.slide(moon.up).normalized()
+		moon.facing = moon.north
+		moon.altitude = 0
+		moon.lift = 0
+		moon.arrival = 0
+		player.position = Moon.surface(moon.up)
+		player.basis = Moon.frame(moon.up,moon.north)
+		moon.camera_view(cam,player,pitch,0)
+	hud.target = null
+	for c in creatures:
+		if c.following:
+			c.basis = Basis.IDENTITY
+			c.position = cave_follow_spot(c) if inside else moon.follower_spot(c.follow_slot)
+	refresh_island()
+
+func step_cave(dt: float, stick: Vector2, chord_jump: bool, speed: float) -> void:
+	var cave := moon.cave
+	cave.walk(player,stick,yaw,speed,chord_jump or Input.is_action_just_pressed("hop"),dt)
+	cave.camera_view(cam,player,yaw,pitch)
+	hud.place = Moon.Cave.HABITAT
+	hud.target = null
+	var nearest := 3.85
+	for c in creatures:
+		if not c.visible:
+			continue
+		c.clock += dt
+		c.position = c.position.move_toward(cave_follow_spot(c),speed*1.35*dt) if c.following else c.home
+		c.rotation.y = atan2(player.position.x-c.position.x,player.position.z-c.position.z)
+		c.model.position.y = c.species.hover_height+0.12*sin(c.clock*2.3)
+		var d := player.position.distance_to(c.position)
+		if not c.friend and d<nearest:
+			hud.target = c
+			nearest = d
+	var at_exit := cave.to_local(player.position).distance_to(Moon.Cave.ENTRY)<3.1
+	hud.wonder_action = "Terug naar het maanoppervlak" if at_exit else ""
+	if not chord_jump and Input.is_action_just_pressed("offer"):
+		if at_exit:
+			set_cave(false)
+		elif hud.target:
+			meet_target()
 
 func following_spots(foot: Vector3) -> Dictionary:
 	var spots := {}
@@ -508,6 +787,9 @@ func spaced_stride(a: Vector3, goal: Vector3, follower: Node3D) -> Vector3:
 		var tip: Vector3 = a+forward.rotated(Vector3.UP,angle)*reach
 		if not clear_walk(a,tip):
 			continue
+		# Give a working companion right of way through a waiting party.
+		if follower==teamwork.helper:
+			return tip
 		var free := true
 		for other in creatures:
 			if other==follower or not other.following:
@@ -574,11 +856,19 @@ func move_camera(dt: float) -> void:
 
 func practice_with(c: Node3D) -> void:
 	guidebook.hide()
-	quiz.begin(c,hud.pad,hud.single_left)
+	start_challenge(c)
+
+func start_challenge(c: Node3D) -> void:
+	if c.species.habitat==Moon.Cave.HABITAT:
+		mastermind.begin(c,hud.pad,hud.single_left)
+	else:
+		quiz.begin(c,hud.pad,hud.single_left)
 
 func close_quiz() -> void:
+	var c: Node3D = mastermind.resident if mastermind.visible else quiz.resident
+	mastermind.hide()
 	quiz.hide()
-	if quiz.resident.friend:
+	if c.friend:
 		guidebook.show()
 		guidebook.queue_redraw()
 		return
@@ -604,12 +894,13 @@ func befriend(creature: Node3D) -> void:
 	hud.new_friend = creature
 	hud.target = null
 	hud.celebration = 0
-	berry = S.group(self,player.position+Vector3.UP*1.0)
+	var local_up := moon.up if island_id==2 and not moon.cave.visible else Vector3.UP
+	berry = S.group(self,player.position+local_up)
 	S.ball(berry,Vector3.ZERO,Vector3(0.13,0.15,0.13),"ed6354")
 	S.ball(berry,Vector3(0.05,0.15,0),Vector3(0.075,0.035,0.05),"79ae51")
 	var flight := create_tween()
-	flight.tween_property(berry,"position",(berry.position+creature.position)/2+Vector3.UP*1.4,0.19)
-	flight.tween_property(berry,"position",creature.position+Vector3.UP*1.2,0.18)
+	flight.tween_property(berry,"position",(berry.position+creature.position)/2+local_up*1.4,0.19)
+	flight.tween_property(berry,"position",creature.position+local_up*1.2,0.18)
 	flight.tween_callback(berry.queue_free)
 	sound.play()
 
@@ -648,7 +939,7 @@ func toggle_book() -> void:
 		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 		hud.hide()
 		guidebook.eruption_seen = ember.eruption_seen
-		guidebook.explorer = player.position
+		guidebook.explorer = Moon.surface(Moon.Cave.ENTRANCE.normalized()) if moon.cave.visible else player.position
 		guidebook.open(hud.pad,hud.single_left)
 
 func free_slot() -> int:
@@ -666,7 +957,13 @@ func activate(c: Node3D, recall: bool) -> void:
 	c.follow_slot = FOLLOW_SLOTS[free_slot()]
 	c.following = true
 	c.show()
-	if recall:
+	if recall and moon.cave.visible:
+		c.position = cave_follow_spot(c)
+		c.basis = Basis.IDENTITY
+	elif recall and island_id==2:
+		c.position = moon.follower_spot(c.follow_slot)
+	elif recall:
+		c.basis = Basis.IDENTITY
 		c.position = trailing_spot(Vector3(player.position.x,0,player.position.z),c.follow_slot)
 	c.follow_speed = 0
 	c.velocity = Vector3.ZERO
@@ -676,8 +973,9 @@ func toggle_follow(c: Node3D) -> void:
 		return
 	if c.following:
 		c.following = false
-		c.visible = Ember.on_ember(c.home)==(island_id==1)
+		refresh_island()
 		c.position = c.home
+		c.basis = Basis.IDENTITY
 		c.velocity = Vector3.ZERO
 		c.follow_speed = 0
 	elif free_slot()!=-1:
@@ -696,6 +994,10 @@ func save_progress() -> bool:
 			team.append(c.save_id)
 	var trips := outings.snapshot()
 	trips["island"] = island_id
+	trips["echokristallen"] = echo_game.completed
+	trips["kristalmelodie"] = echo_game.finale
+	trips["maanfossielen"] = moon.fossils.found
+	trips["prismagrot"] = moon.cave.visible
 	trips["eruption_seen"] = ember.eruption_seen
 	trips["ember_sites"] = ember.discovered
 	trips["teamwork"] = teamwork.snapshot()
@@ -721,9 +1023,18 @@ func restore_cottage() -> void:
 	if data.get("treasures") is Array:
 		for theme in data.treasures:
 			if theme is String:
-				finds.mark(theme)
+				finds.mark({"Plus en min":"Optellen","Keer en deel":"Muziekinstrumenten"}.get(theme,theme))
 	if data.get("outings") is Dictionary:
 		outings.restore(data.outings)
+		if data.outings.get("echokristallen") is Array:
+			for rank in range(1,5):
+				if float(rank) in data.outings.echokristallen:
+					echo_game.completed.append(rank)
+		var song: Variant = data.outings.get("kristalmelodie")
+		if song is Array and song.size()==8 and song.all(func(n): return n in [0.0,1.0,2.0,3.0]):
+			echo_game.finale = song
+		if data.outings.get("maanfossielen") is Array:
+			moon.fossils.restore(data.outings.maanfossielen)
 		ember.eruption_seen = data.outings.get("eruption_seen")==true
 		if data.outings.get("ember_sites") is Array:
 			for i in Ember.SITE_NAMES.size():
@@ -754,6 +1065,13 @@ func restore_cottage() -> void:
 			hud.friends += 1
 			if c.save_id in data.party and free_slot()!=-1:
 				activate(c,true)
+	if data.get("outings") is Dictionary and data.outings.get("island")==2:
+		land_on_moon()
+		if data.outings.get("prismagrot",false):
+			set_cave(true)
+		hud.cottage_message("Welkom terug op de maan!")
+		update_pennants(false)
+		return
 	if data.get("outings") is Dictionary and data.outings.get("island")==1:
 		disembark(1)
 		hud.cottage_message("Welkom terug op Emberflame Island!")
@@ -783,15 +1101,15 @@ func turtles_swim() -> void:
 	hud.cottage_message(message if save_progress() else "Opslaan lukt niet. Probeer het bij het huisje.")
 
 func update_pennants(announce: bool) -> void:
-	for i in SPECIES.size():
-		var kind: Resource = SPECIES[i]
-		var complete := creatures.all(func(c): return c.species!=kind or c.friend)
+	for i in fern_pages.size():
+		var kind: Resource = fern_pages[i]
+		var complete := creatures.all(func(c): return c.species.habitat!=kind.habitat or c.friend)
 		if complete and not finds.pennants[i].visible:
 			finds.pennants[i].show()
 			if announce:
 				var message: String = "Een vaantje voor de "+kind.habitat+"!"
 				if hud.friends==hud.total:
-					message = "Twintig vrienden! Vier het bij je huisje!"
+					message = "Alle vrienden! Vier het bij je huisje!"
 				hud.cottage_message(message)
 
 func save_teamwork(message: String) -> void:

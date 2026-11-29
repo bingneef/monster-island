@@ -11,7 +11,7 @@ func build(kinds: Array) -> void:
 		var piece := S.group(self,kind.relic_position)
 		pieces[kind.theme] = piece
 		match kind.theme:
-			"Plus en min":
+			"Optellen":
 				for i in 2:
 					S.box(piece,Vector3(-0.47+i*0.94,0,0),Vector3(0.09,1.08,0.13),"925937")
 					S.box(piece,Vector3(0,-0.5+i,0),Vector3(1.02,0.09,0.13),"c98a4a")
@@ -36,7 +36,7 @@ func build(kinds: Array) -> void:
 					var a := TAU*i/24
 					var b := TAU*(i+1)/24
 					S.tube(ring,Vector3(cos(a)*0.62,0,sin(a)*0.62),Vector3(cos(b)*0.62,0,sin(b)*0.62),0.057,0.057,"ffde8b")
-			"Keer en deel":
+			"Muziekinstrumenten":
 				S.box(piece,Vector3.ZERO,Vector3.ONE*0.77,"edaa46")
 				for side in [-1,1]:
 					for j in 3:
@@ -77,8 +77,8 @@ var streamers := CPUParticles3D.new()
 func decorate_porch(kinds: Array) -> void:
 	var rail := S.group(self,Vector3(5.4,0,-7.4))
 	rail.rotation.y = -0.26
-	for i in 5:
-		var x := (i-2)*0.79
+	for i in kinds.size():
+		var x := (i-(kinds.size()-1)*0.5)*0.79
 		var top := 2.84+0.063*absf(x)
 		var flag := S.group(rail,Vector3(x,top,2.00))
 		pennants.append(flag)
@@ -86,7 +86,7 @@ func decorate_porch(kinds: Array) -> void:
 		paper.begin(Mesh.PRIMITIVE_TRIANGLES)
 		for v in [Vector3(-0.34,0,0),Vector3(0,-0.66,0.03),Vector3(0.34,0,0)]:
 			paper.add_vertex(v)
-		var color := S.mat(["eb9672","6cc1bf","c290ad","e7bc62","a895c6"][i]).duplicate() as StandardMaterial3D
+		var color := S.mat(["eb9672","6cc1bf","c290ad","e7bc62","a895c6"][i%5]).duplicate() as StandardMaterial3D
 		color.cull_mode = BaseMaterial3D.CULL_DISABLED
 		paper.generate_normals()
 		paper.set_material(color)

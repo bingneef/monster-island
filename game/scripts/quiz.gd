@@ -82,8 +82,11 @@ func box(r: Rect2, color: Color, radius := 18) -> void:
 	style.set_corner_radius_all(radius)
 	draw_style_box(style,r)
 
-func label(s: String, x: int, y: int, px: int, ink: Color, strong := false) -> void:
-	draw_string(bold if strong else font,origin()+Vector2(x,y),s,HORIZONTAL_ALIGNMENT_LEFT,-1,px,ink)
+func label(s: String, x: int, y: int, px: int, ink: Color, strong := false, width := -1) -> void:
+	var face: Font = bold if strong else font
+	while width>0 and px>14 and face.get_string_size(s,HORIZONTAL_ALIGNMENT_LEFT,-1,px).x>width:
+		px -= 1
+	draw_string(face,origin()+Vector2(x,y),s,HORIZONTAL_ALIGNMENT_LEFT,width,px,ink)
 
 func flag_picture(flag: Array, r: Rect2) -> void:
 	draw_rect(r.grow(2),INK)
@@ -102,6 +105,9 @@ func flag_picture(flag: Array, r: Rect2) -> void:
 			stripe.position.y += i*stripe.size.y
 		draw_rect(stripe,Color(flag[i+2]))
 
+func sidebar_title(title: String, y: int, px: int) -> void:
+	label(title,39,y,px,INK,true,205)
+
 func _draw() -> void:
 	if not resident or index>=cards.size():
 		return
@@ -110,7 +116,7 @@ func _draw() -> void:
 	box(Rect2(o+Vector2(0,7),Vector2(870,474)),INK,26)
 	box(Rect2(o,Vector2(870,474)),PAPER,26)
 	box(Rect2(o+Vector2(18,18),Vector2(242,438)),Color("#c5e5d4"))
-	label(resident.species.theme,38,59,27,INK,true)
+	sidebar_title(resident.species.theme,59,27)
 	label("Niveau %d" % resident.level,39,85,18,INK)
 	if cards[index].has("flag"):
 		flag_picture(cards[index].flag,Rect2(o+Vector2(49,155),Vector2(180,112)))
@@ -119,7 +125,7 @@ func _draw() -> void:
 	else:
 		draw_circle(o+Vector2(137,208),87,Color("#e8f3cf"),true,-1,true)
 		draw_texture_rect(resident.species.portrait,Rect2(o+Vector2(69,140),Vector2(136,136)),false)
-	label(resident.nickname+(" ★" if resident.shiny else ""),39,344,28,INK,true)
+	sidebar_title(resident.card_name(),344,28)
 	label("Samen oefenen" if resident.friend else "Vriendenproef",40,372,18,INK)
 	for i in cards.size():
 		draw_circle(o+Vector2(51+i*34,408),10,INK,true,-1,true)
@@ -137,7 +143,7 @@ func _draw() -> void:
 		var ink := PAPER if selected==i else INK
 		draw_circle(r.position+Vector2(27,28),12,GOLD if selected==i else Color("#b7cbb6"),true,-1,true)
 		label("·" if i in missed else str(i+1),307,199+i*69,16,INK,true)
-		label(cards[index].choices[i],340,200+i*69,22,ink,true)
+		label(cards[index].choices[i],340,200+i*69,22,ink,true,475)
 	label("Probeer een ander antwoord." if missed else "Welk antwoord kies jij?",287,396,19,INK,true)
 	var key := ("SR" if solo else "A") if pad else "Spatie"
 	var back := ("−" if solo else "Menu") if pad else "Tab"
