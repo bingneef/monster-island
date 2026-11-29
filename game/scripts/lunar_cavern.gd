@@ -3,9 +3,10 @@ const S = preload("res://scripts/shapes.gd")
 const HABITAT := "Prismagrot"
 const ENTRANCE := Vector3(0.30,0.91,0.29)
 const ENTRY := Vector3(0,0,13)
-const STATIONS := [Vector3(-7,0,5),Vector3(8,0,3),Vector3(-8,0,-6),Vector3(3,0,-10)]
+const STATIONS := [Vector3(-7,0,5),Vector3(6,0,5),Vector3(-8,0,-6),Vector3(14.2,0,3.2)]
 const ACCENTS := ["79ddd9","e0a6f7","ffc97b","99b5ff"]
 const NAMES := ["Opaal","Amethist","Barnsteen","Maansteen"]
+var bridge := preload("res://scripts/lichtbrug.gd").new()
 var jump_height := 0.0
 var rise := 0.0
 
@@ -21,9 +22,12 @@ static func gate(parent: Node3D, pos: Vector3) -> Node3D:
 
 func build() -> void:
 	var rings := []
-	for spec in [[0.06,-0.12],[16.4,-0.12],[18.5,2],[18.0,6],[13.4,9],[5,11],[0.02,10.5]]:
+	for spec in [[16.4,-0.12],[18.5,2],[18.0,6],[13.4,9],[5,11],[0.02,10.5]]:
 		rings.append(S.ring(Vector2.ONE*spec[0],spec[1],40,0.3,0.045))
-	S.bands(self,rings,["494664","4e496a","4b4567","494164","363455","282c4a","232944"],0.18)
+	S.bands(self,rings,["4e496a","4b4567","494164","363455","282c4a","232944"],0.18)
+	add_child(bridge)
+	bridge.build_floor(rings[0])
+	bridge.build()
 	var exit_arch := gate(self,Vector3(0,0,18.1))
 	S.ball(exit_arch,Vector3(0,1.2,0.3),Vector3(2.45,2.05,0.22),"8aaace",16)
 	for i in 4:
@@ -59,6 +63,8 @@ func walk(player: Node3D, stick: Vector2, yaw: float, speed: float, jump: bool, 
 	var dir := Vector3(stick.x,0,stick.y).rotated(Vector3.UP,yaw)
 	var local := to_local(player.position)+dir*speed*dt
 	var foot := Vector2(local.x,local.z).limit_length(15.4)
+	var old := to_local(player.position)
+	foot = bridge.move_foot(Vector2(old.x,old.z),foot)
 	if jump and jump_height<=0:
 		rise = 4.2
 	rise -= 3.8*dt

@@ -4,6 +4,7 @@ signal toggle_requested(creature: Node3D)
 signal practice_requested(creature: Node3D)
 signal travel_requested
 signal close_requested
+const Arena = preload("res://scripts/colosseum.gd")
 const Ember = preload("res://scripts/emberflame.gd")
 const Moon = preload("res://scripts/moon.gd")
 const CREAM := Color("#fff6df")
@@ -14,8 +15,10 @@ const TINTS := [Color("#f4c6a2"),Color("#ade1dc"),Color("#e4b4ac"),Color("#e0dfa
 var map_open := false
 var explorer := Vector3.ZERO
 var stamps: Array = []
+var arena_medal := false
 var eruption_seen := false
 var discoveries: Array = []
+var bridge_lit := 0
 var lunar_bones: Array = []
 var island_id := 0
 var treasures: Array = []
@@ -180,6 +183,7 @@ func _draw() -> void:
 	panel(Rect2(o+Vector2(30,170),Vector2(274,274)),TINTS[page%TINTS.size()],20)
 	draw_circle(o+Vector2(167,274),77,Color(1,1,1,0.36),true,-1,true)
 	draw_texture_rect(kind.portrait,Rect2(o+Vector2(104,211),Vector2(126,126)),false)
+	words("Arena-element · "+Arena.TYPES[Arena.MOVES[kind.display_name][0]],Vector2(49,359),16,TEAL,true,240)
 	words(chosen.encounter_name(),Vector2(48,390),25,TEAL,true,240)
 	words(kind.habitat,Vector2(49,419),17,TEAL)
 	if kind.question_group.is_empty():
@@ -315,6 +319,10 @@ func draw_ember_map() -> void:
 		draw_circle(mark,5,TEAL,true,-1,true)
 		draw_circle(mark,3,GOLD if found else CREAM,true,-1,true)
 		words(("★  " if found else "◇  ")+("Kristalgrot · Echokristallen" if j==1 else Ember.SITE_NAMES[j]),Vector2(510,348+j*24),16,TEAL,found)
+	var arena := ember_point(Ember.ARENA)
+	draw_circle(arena,5,GOLD if arena_medal else TEAL,true,-1,true)
+	words("Colosseum",arena-origin()+Vector2(6,12),12,TEAL,true)
+	words("★  Colosseummedaille" if arena_medal else "◇  Colosseum · versla vijf trainers",Vector2(510,447),16,TEAL,arena_medal)
 	var launchpad := ember_point(Moon.PAD-Ember.CENTER)
 	draw_circle(launchpad,5,TEAL,true,-1,true)
 	words("Raket",launchpad-origin()+Vector2(-18,17),12,TEAL,true)

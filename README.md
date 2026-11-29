@@ -14,9 +14,13 @@ Elke wereld heeft acht soorten en 32 bewoners. De [Monsteratlas](Monsteratlas.ht
 
 In de Kristalgrot van Ignis Grotto kun je met Voltarium de Echokristallen spelen. Kies een niveau en speel elke melodie na met de richtingen of door de kristallen aan te klikken. Elk niveau begint met één toon en voegt er steeds één toe, tot vijf, zes, zeven of acht tonen. Na een fout hoor je dezelfde reeks opnieuw. Speel alle vier de niveaus uit om bij terugkomst de melodie van de glinsterende Voltarium te horen.
 
+Op Emberflame staat het Colosseum ten oosten van het raketplatform. Neem één tot vijf volgers mee, kies bij de poort je koploper en versla vijf trainers voor de Colosseummedaille. Een sterke elementmatch geeft 25% extra schade. Elk niveau boven niveau 1 geeft 10% extra leven en aanval. Verdedig tegen een aangekondigde zware aanval om de speciale aanval van je monster voor het eerst te laden. Na gebruik herstelt de aanval automatisch na één gevechtsbeurt. Tussen trainers herstellen fitte vrienden tot 24 leven. Na afloop is je hele team weer fit.
+
 ## Naar de maan
 
 Vaar vanaf Vareneiland naar Emberflame Island. Zoek de raket op de kaart van Emberflame. Druk bij het lanceerplatform op Spatie om op te stijgen. Op de maan kun je helemaal rondlopen en met Shift springen, ook aan de onderkant. Dezelfde raket brengt je terug.
+
+In de Prismagrot kun je bij elke spiegel op Spatie drukken om de lichtstraal te richten. Elk verlicht kristal vormt een deel van de Lichtbrug. Aan de overkant wacht Maansteen, de glinsterende Cerebrarix, met een Mastermind-uitdaging. Je spiegelstanden worden na elke draai bewaard.
 
 | Maangebied | Bewoner | Vragen |
 | --- | --- | --- |

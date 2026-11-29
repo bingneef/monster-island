@@ -666,6 +666,27 @@ func check_prism_cave() -> void:
 	await ticks(2)
 	await tap_key(KEY_SPACE)
 	check(game.moon.cave.visible,"Enter the marked lunar cavern")
+	var cave = game.moon.cave
+	var bridge = cave.bridge
+	game.player.position = cave.to_global(Vector3(8.5,0,0))
+	cave.walk(game.player,Vector2.RIGHT,0,7,true,1.0)
+	check(cave.to_local(game.player.position).x<=bridge.NEAR,"Dark chasm blocks walking and jumping")
+	for i in 3:
+		var mirror: Vector3 = bridge.MIRRORS[i]
+		game.player.position = cave.to_global(Vector3(mirror.x,0,mirror.z+0.7))
+		await ticks(2)
+		check("Draai spiegel" in game.hud.wonder_action,"Mirror can be operated in the cave")
+		await tap_key(KEY_SPACE)
+		check(bridge.lit==i+1 and bridge.spans[i].visible,"Aligned crystal forms bridge section %d" % (i+1))
+		check(game.checkpoint.read().outings.lichtbrug==bridge.flipped,"Mirror orientation saved")
+		if i==0:
+			await tap_key(KEY_SPACE)
+			check(bridge.lit==0 and not bridge.spans[0].visible,"Turning away removes the unpowered span")
+			await tap_key(KEY_SPACE)
+	game.player.position = cave.to_global(Vector3(8.5,0,0))
+	cave.walk(game.player,Vector2.RIGHT,0,6,false,1.0)
+	check(cave.to_local(game.player.position).x>bridge.FAR,"Explorer walks across the completed bridge")
+	check(not bridge.walkable(Vector2(11,3)),"Open chasm remains beside the bridge")
 	for level in range(1,5):
 		var c: Node3D = game.creatures[59+level]
 		game.player.position = c.home+Vector3.BACK
@@ -697,6 +718,7 @@ func check_prism_cave() -> void:
 	await process_frame
 	start_island()
 	await ticks(3)
+	check(game.moon.cave.bridge.lit==3,"Completed Lichtbrug survives reload")
 	check(game.moon.fossils.skeleton.is_visible_in_tree(),"Completed lunar skeleton on display after reload")
 	check(game.moon.cave.visible and game.creatures[63].friend and game.creatures[63].shiny,"Cave and shiny friend survive reload")
 	await tap_key(KEY_SPACE)

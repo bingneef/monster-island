@@ -21,6 +21,7 @@ const SPECIES = [
 ]
 var sky_book := preload("res://scripts/sky_book.gd").new()
 var quiz := preload("res://scripts/quiz.gd").new()
+var arena := preload("res://scripts/colosseum.gd").new()
 var echo_game := preload("res://scripts/echo_crystals.gd").new()
 var grotto_voice := AudioStreamPlayer3D.new()
 var near_grotto := false
@@ -116,6 +117,9 @@ func _ready() -> void:
 	layer.add_child(hud)
 	layer.add_child(guidebook)
 	layer.add_child(quiz)
+	layer.add_child(arena)
+	arena.closed.connect(close_echo)
+	arena.champion.connect(save_arena_medal)
 	layer.add_child(echo_game)
 	echo_game.closed.connect(close_echo)
 	echo_game.won.connect(save_echo)
@@ -310,7 +314,7 @@ func _unhandled_input(event: InputEvent) -> void:
 		hud.single_left = pads.single_left.get(event.device,false)
 	elif event is InputEventKey or event is InputEventMouseButton:
 		hud.pad = false
-	if echo_game.visible or quiz.visible or mastermind.visible or sky_book.visible:
+	if arena.visible or echo_game.visible or quiz.visible or mastermind.visible or sky_book.visible:
 		return
 	if guidebook.visible:
 		if event is InputEventKey and event.keycode==KEY_ESCAPE and event.pressed:
@@ -329,6 +333,9 @@ func _unhandled_input(event: InputEvent) -> void:
 
 func _physics_process(dt: float) -> void:
 	if launching:
+		return
+	if arena.visible:
+		arena.navigate(dt)
 		return
 	if sky_book.visible:
 		sky_book.navigate()
@@ -490,8 +497,18 @@ func _physics_process(dt: float) -> void:
 	if at_rocket:
 		hud.target = null
 		hud.wonder_action = "Vlieg naar de maan"
+	var at_arena := island_id==1 and foot.distance_to(Ember.ARENA_GATE)<3.0
+	if at_arena:
+		hud.place = "Colosseum"
+		hud.target = null
+		hud.wonder_action = "Bekijk je team · Colosseum"
 	if not chord_jump and Input.is_action_just_pressed("offer"):
-		if at_rocket:
+		if at_arena:
+			previous_mouse_mode = Input.mouse_mode
+			Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+			hud.hide()
+			arena.open(creatures)
+		elif at_rocket:
 			launch_rocket()
 		elif port>=0:
 			sail_to(Ember.CONNECTION[port])
@@ -540,6 +557,12 @@ func _physics_process(dt: float) -> void:
 func close_echo() -> void:
 	hud.show()
 	Input.mouse_mode = previous_mouse_mode
+
+func save_arena_medal() -> void:
+	guidebook.arena_medal = true
+	ember.light_banners(5)
+	if not save_progress():
+		arena.report += " Opslaan lukt niet."
 
 func save_echo() -> void:
 	if not save_progress():
@@ -659,7 +682,28 @@ func cave_follow_spot(c: Node3D) -> Vector3:
 	var offset := Vector3(c.follow_slot.x,0,-c.follow_slot.y).rotated(Vector3.UP,player.rotation.y)
 	var at := moon.cave.to_local(player.position)+offset
 	var foot := Vector2(at.x,at.z).limit_length(15.4)
+	var bridge := moon.cave.bridge
+	if not bridge.walkable(foot):
+		var leader := moon.cave.to_local(player.position)
+		foot = Vector2(leader.x,leader.z)
 	return moon.cave.to_global(Vector3(foot.x,0,foot.y))
+
+func step_cave_follower(c: Node3D, distance: float) -> Vector3:
+	var cave := moon.cave
+	var here := cave.to_local(c.position)
+	var goal := cave.to_local(cave_follow_spot(c))
+	var bridge := cave.bridge
+	if not bridge.walkable(Vector2(here.x,here.z)):
+		here.x = bridge.NEAR
+	# Line up with the deck before heading across; resume formation on the bank.
+	if (here.x<=bridge.NEAR and goal.x>bridge.NEAR) or (here.x>=bridge.FAR and goal.x<bridge.FAR):
+		if absf(here.z)>bridge.WIDTH*0.7:
+			goal = Vector3(here.x,0,0)
+	if here.x>bridge.NEAR and here.x<bridge.FAR:
+		goal.z = clampf(goal.z,-bridge.WIDTH*0.7,bridge.WIDTH*0.7)
+	var at := here.move_toward(goal,distance)
+	var foot := bridge.move_foot(Vector2(here.x,here.z),Vector2(at.x,at.z))
+	return cave.to_global(Vector3(foot.x,0,foot.y))
 
 func set_cave(inside: bool) -> void:
 	moon.cave.visible = inside
@@ -702,17 +746,26 @@ func step_cave(dt: float, stick: Vector2, chord_jump: bool, speed: float) -> voi
 		if not c.visible:
 			continue
 		c.clock += dt
-		c.position = c.position.move_toward(cave_follow_spot(c),speed*1.35*dt) if c.following else c.home
+		c.position = step_cave_follower(c,speed*1.35*dt) if c.following else c.home
 		c.rotation.y = atan2(player.position.x-c.position.x,player.position.z-c.position.z)
 		c.model.position.y = c.species.hover_height+0.12*sin(c.clock*2.3)
 		var d := player.position.distance_to(c.position)
 		if not c.friend and d<nearest:
 			hud.target = c
 			nearest = d
-	var at_exit := cave.to_local(player.position).distance_to(Moon.Cave.ENTRY)<3.1
+	var local := cave.to_local(player.position)
+	var mirror := cave.bridge.nearby(local)
+	var at_exit := local.distance_to(Moon.Cave.ENTRY)<3.1
 	hud.wonder_action = "Terug naar het maanoppervlak" if at_exit else ""
+	if mirror>=0:
+		hud.target = null
+		hud.wonder_action = "Draai spiegel %d · %d/3 kristallen" % [mirror+1,cave.bridge.lit]
 	if not chord_jump and Input.is_action_just_pressed("offer"):
-		if at_exit:
+		if mirror>=0:
+			cave.bridge.rotate_mirror(mirror)
+			var msg := "Lichtbrug voltooid! Steek over naar Maansteen." if cave.bridge.lit==3 else "Lichtbrug · %d van 3 kristallen branden" % cave.bridge.lit
+			hud.cottage_message(msg if save_progress() else msg+" Opslaan lukt niet.")
+		elif at_exit:
 			set_cave(false)
 		elif hud.target:
 			meet_target()
@@ -938,6 +991,7 @@ func toggle_book() -> void:
 		previous_mouse_mode = Input.mouse_mode
 		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 		hud.hide()
+		guidebook.bridge_lit = moon.cave.bridge.lit
 		guidebook.eruption_seen = ember.eruption_seen
 		guidebook.explorer = Moon.surface(Moon.Cave.ENTRANCE.normalized()) if moon.cave.visible else player.position
 		guidebook.open(hud.pad,hud.single_left)
@@ -993,10 +1047,12 @@ func save_progress() -> bool:
 		if c.following:
 			team.append(c.save_id)
 	var trips := outings.snapshot()
+	trips["colosseum"] = arena.medal
 	trips["island"] = island_id
 	trips["echokristallen"] = echo_game.completed
 	trips["kristalmelodie"] = echo_game.finale
 	trips["maanfossielen"] = moon.fossils.found
+	trips["lichtbrug"] = moon.cave.bridge.flipped
 	trips["prismagrot"] = moon.cave.visible
 	trips["eruption_seen"] = ember.eruption_seen
 	trips["ember_sites"] = ember.discovered
@@ -1026,6 +1082,10 @@ func restore_cottage() -> void:
 				finds.mark({"Plus en min":"Optellen","Keer en deel":"Muziekinstrumenten"}.get(theme,theme))
 	if data.get("outings") is Dictionary:
 		outings.restore(data.outings)
+		moon.cave.bridge.restore(data.outings.get("lichtbrug"))
+		arena.medal = data.outings.get("colosseum")==true
+		guidebook.arena_medal = arena.medal
+		ember.light_banners(5 if arena.medal else 0)
 		if data.outings.get("echokristallen") is Array:
 			for rank in range(1,5):
 				if float(rank) in data.outings.echokristallen:

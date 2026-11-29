@@ -3,6 +3,9 @@ const S = preload("res://scripts/shapes.gd")
 const Kind = preload("res://scripts/species.gd")
 const Book = preload("res://scripts/questions.gd")
 const CENTER := Vector3(170,0,0)
+const ARENA := Vector3(13,0,5)
+const ARENA_GATE := CENTER+ARENA+Vector3(0,0,5)
+var arena_banners: Array[MeshInstance3D] = []
 const RADII := Vector2(53,43)
 const PORTS := [Vector3(89,0,0),CENTER+Vector3(-53,0,-8)]
 # Each ferry stop links to its opposite stop. Islands may have several routes.
@@ -81,6 +84,7 @@ func build(land) -> void:
 	details = S.group(land)
 	land.formation(coast,Vector3.ZERO,[Vector3(56,-2,46),Vector3(54,-0.46,44),Vector3(53,0,43),Vector3(0.01,0,0.01)],["745450","edb772","91b56b"],64,0.6,0.027)
 	landscape_edges(land,coast)
+	build_arena(land)
 	for i in REGIONS.size():
 		if i in [1,2]:
 			var rings := []
@@ -373,3 +377,36 @@ func dock(land, at: Vector3, outward: int) -> void:
 	sail.size = Vector3(2.3,2.75,0.08)
 	sail.left_to_right = 0.08
 	S.add(boat,sail,Vector3(0.9,2.47,0),Vector3.ONE,"f6bb64")
+
+func build_arena(land) -> void:
+	var ring := S.group(details,CENTER+ARENA)
+	land.flat_disc(ring,Vector3.UP*0.07,5.8,5.8,"d3a373")
+	land.trail_to(CENTER+Vector3(1,0,11),ARENA_GATE)
+	# Leave the southern arc open so the path leads straight onto the sand.
+	for j in range(2,23):
+		var a := TAU*j/24
+		var outward := Vector3(sin(a),0,cos(a))
+		for tier in 2:
+			var center := outward*(4.9+tier*0.74)+Vector3.UP*(0.23+tier*0.25)
+			var stone := S.box(ring,center,Vector3(1.43,0.46+tier*0.5,0.85),"856566" if tier else "b38b79")
+			stone.rotation.y = a
+		var wall := CENTER+ARENA+outward*5.45
+		land.blockers.append(Vector3(wall.x,wall.z,0.8))
+	for j in 5:
+		var a := (j+1)*TAU/6
+		var foot := Vector3(sin(a)*5.6,0,cos(a)*5.6)
+		S.tube(ring,foot,foot+Vector3.UP*3.8,0.09,0.07,"d9b177")
+		var flag := S.box(ring,foot+Vector3(0.47,3.24,0),Vector3(0.92,0.95,0.08),"a65b48")
+		arena_banners.append(flag)
+	var board := Label3D.new()
+	ring.add_child(board)
+	board.position = Vector3(2.4,2.1,5)
+	board.billboard = BaseMaterial3D.BILLBOARD_ENABLED
+	board.font_size = 32
+	board.pixel_size = 0.012
+	board.text = "Colosseum\nTrainer 1 · Vuur"
+	S.tube(ring,Vector3(2.4,0,5),Vector3(2.4,1.9,5),0.13,0.12,"835d46")
+
+func light_banners(count: int) -> void:
+	for i in arena_banners.size():
+		arena_banners[i].material_override = S.mat("ffcf78" if i<count else "a65b48")
